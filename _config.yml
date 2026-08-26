@@ -7,7 +7,7 @@
 
 # Site Settings
 title: "pengpenglang"
-description: "Third-year M.Eng. Student"
+description: "First-year Ph.D. Student"
 repository: "pengpenglang/pengpenglang.github.io"
 google_scholar_stats_use_cdn: true
 
@@ -23,12 +23,12 @@ baidu_site_verification: # get baidu_site_verification from https://ziyuan.baidu
 author:
   name: "Wenpeng Lang"
   avatar: "assets/images/avatar.jpg"
-  bio: "Beijing Normal University"
-  location: "Beijing, China"
+  bio: "Zhejiang University"
+  location: "Hangzhou, China"
   employer:
   pubmed:
   googlescholar: "https://scholar.google.com/citations?hl=zh-CN&user=bv9o5nQAAAAJ"
-  email: "wenpenglang@mail.bnu.edu.cn"
+  email: "wenpenglang@zju.edu.cn"
   researchgate: # e.g., "https://www.researchgate.net/profile/yourprofile"
   uri:
   bitbucket:
