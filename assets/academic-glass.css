@@ -89,7 +89,8 @@ a {
   text-underline-offset: .18em;
   transition: color .18s, text-decoration-color .18s;
 }
-main p a:not(.school-name) {
+main p a:not(.school-name, .contact-link),
+.study-role a {
   text-decoration: underline 1px color-mix(in srgb, currentColor 60%, transparent);
 }
 a:is(:hover, :focus-visible) { color: var(--link-hover); text-decoration-color: currentColor; }
