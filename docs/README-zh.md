@@ -1,3 +1,4 @@
+> **Archived Chinese guide.** This guide started with the old AcadHomepage site and includes later migration notes. See the [original v1.0.0 guide](https://github.com/pengpenglang/pengpenglang.github.io/blob/v1.0.0/docs/README-zh.md) for the previous homepage or the [current maintenance guide](README.md) for today's site.
 
 <h1 align="center">
 AcadHomepage
@@ -8,7 +9,7 @@ AcadHomepage
 [![](https://img.shields.io/github/stars/RayeRen/acad-homepage.github.io)](https://github.com/RayeRen/acad-homepage.github.io)
 [![](https://img.shields.io/github/forks/RayeRen/acad-homepage.github.io)](https://github.com/RayeRen/acad-homepage.github.io)
 [![](https://img.shields.io/github/issues/RayeRen/acad-homepage.github.io)](https://github.com/RayeRen/acad-homepage.github.io)
-[![](https://img.shields.io/github/license/RayeRen/acad-homepage.github.io)](https://github.com/RayeRen/acad-homepage.github.io/blob/main/LICENSE)  | [English README](../README.md) 
+[![](https://img.shields.io/github/license/RayeRen/acad-homepage.github.io)](https://github.com/RayeRen/acad-homepage.github.io/blob/main/LICENSE)  | [English README](../README.md)
 
 </div>
 
@@ -40,7 +41,7 @@ AcadHomepage
 1. 修改主页配置文件[_config.yml](../_config.yml):
     1. `title`: 主页标题
     1. `description`: 主页的描述
-    1. `repository`: USER_NAME/REPO_NAME  
+    1. `repository`: USER_NAME/REPO_NAME
     1. `google_analytics_id` (可选的): 谷歌Analytics ID
     1. SEO相关的键值 (可选的): 从搜索引擎的控制台里获得对应的ID (例如：Google, Bing and Baidu)，然后粘贴到这里。
     1. `author`: 主页作者信息，包括其他网页、Email、所在城市、大学等。
@@ -76,11 +77,25 @@ AcadHomepage
 - GitHub Actions 中的 `Update profile metrics` 在默认分支启用后，每天更新 Star，每周一同时检查引用。也可手动运行。任务将 `profile_metrics.json` 写入 `google-scholar-stats` 分支，需要仓库允许 Actions 写入该分支。主分支不随定时任务产生提交。
 - 如果某一来源超时或返回无效数据，保留该项最近一次成功的结果。正式主页先显示随站点构建的快照，再读取数据分支。悬停在徽章上可查看统计范围与最近核对日期（北京时间）。本地预览只使用本地快照。
 
+## 图片和组件性能
+
+图片原件保留在 `assets/images`。列表按屏幕分辨率使用 `assets/images/web` 下的 WebP 副本。论文插图点开仍显示原图，海报默认使用 2400 像素宽的预览，右上角的箭头可打开原文件。更新同名原图时请重新生成对应副本，新增图片也可直接使用原图。
+
+普通 Jekyll 预览和部署不需要 Node.js。更新图片时，可以在 `zoo/performance/images.cjs` 中调整文件名和宽度，并在仓库根目录运行以下命令。将生成的图片和 `_data/responsive_images.json` 一起提交。等 Jekyll 重新构建完成后运行最后一行检查生成结果。
+
+```sh
+npm --prefix zoo/performance ci --registry=https://registry.npmmirror.com
+npm --prefix zoo/performance run build
+npm --prefix zoo/performance test
+```
+
+Guppy 的面板由 `assets/js/guppy-chat.js` 管理，首次发送消息才启动 `guppy-worker.js` 加载模型。关闭面板并空闲两分钟后会释放工作线程。聊天记录只保留在当前页面，刷新后清空。小章鱼在浏览器空闲时启动，切换标签页或打开弹窗时暂停。访客地图和 Scholar 统计独立于 Google Analytics，后者需要在 `_config.yml` 中填写独立的统计 ID。
+
 ## 本地调试
 
 1. 使用`git clone`将本项目克隆到本地。
 1. 安装Jekyll的构建环境，包括`Ruby`、`RubyGems`、`GCC`和`Make`。可参考[该教程](https://jekyllrb.com/docs/installation/#requirements)。
-1. 在 Windows 的项目目录中用 PowerShell 运行 `.\run_server.ps1`。在 Bash 中运行 `bash run_server.sh`。只需启动一次，预览和自动刷新分别使用端口 `4000` 和 `35729`。修改 `_config.yml` 后，在启动预览的终端按 `Ctrl+C` 停止服务再重新运行。
+1. 在 Windows 的项目目录中用 PowerShell 运行 `.\zoo\scripts\run_server.ps1`。在 Bash 中运行 `bash zoo/scripts/run_server.sh`。只需启动一次，预览和自动刷新分别使用端口 `4000` 和 `35729`。修改 `_config.yml` 后，在启动预览的终端按 `Ctrl+C` 停止服务再重新运行。
 1. 在浏览器里打开 [http://127.0.0.1:4000](http://127.0.0.1:4000)。如果你修改了网页的源码，服务器会自动重新编译并刷新页面。
 1. 当你修改完毕你的页面以后, 使用`git`命令，`commit`你的改动并`push`到你的github仓库中。
 
