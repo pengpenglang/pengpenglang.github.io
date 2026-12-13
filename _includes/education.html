@@ -19,12 +19,14 @@
           <p>
             {{ study.degree | escape }}
             {% if study.lab %} · <a href="{{ study.lab_url | escape }}" target="_blank" rel="noopener noreferrer">{{ study.lab | escape }}</a>{% endif %}
-            {% if study.gpa %} · GPA {{ study.gpa | escape }}{% endif %}
           </p>
-          {% if study.supervisor %}
+          {% if study.gpa or study.supervisor %}
             <p class="study-advisors">
-              Supervisor <a href="{{ study.supervisor_url | escape }}" target="_blank" rel="noopener noreferrer">{{ study.supervisor | escape }}</a>
-              {% if study.co_advisor %} · Co-Advisor <a href="{{ study.co_advisor_url | escape }}" target="_blank" rel="noopener noreferrer">{{ study.co_advisor | escape }}</a>{% endif %}
+              {% if study.gpa %}<span>GPA {{ study.gpa | escape }}</span>{% endif %}
+              {% if study.supervisor %}
+                <span>Supervisor <a href="{{ study.supervisor_url | escape }}" target="_blank" rel="noopener noreferrer">{{ study.supervisor | escape }}</a></span>
+                {% if study.co_advisor %}<span>Co-Advisor <a href="{{ study.co_advisor_url | escape }}" target="_blank" rel="noopener noreferrer">{{ study.co_advisor | escape }}</a></span>{% endif %}
+              {% endif %}
             </p>
           {% endif %}
           {% assign roles = site.data.experience | where: "school", study.id %}

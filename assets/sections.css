@@ -105,7 +105,8 @@
 }
 
 .institution-row p { margin-top: 2px; }
-.study-advisors { font-size: 15px; }
+.study-advisors > span { display: inline-block; }
+.study-advisors > span + span::before { content: "· "; }
 
 /* Twemoji Country Flags, CC BY 4.0. See fonts/TwemojiCountryFlags-LICENSE.txt. */
 @font-face {
@@ -433,6 +434,8 @@
 }
 @media (max-width: 690px) {
   .institution-heading { display: grid; }
+  .study-advisors > span { display: block; }
+  .study-advisors > span + span::before { content: none; }
   .friend-row { grid-template-columns: minmax(0, 1fr) auto; gap: 4px 8px; }
   @supports (grid-template-columns: subgrid) {
     #friends .academic-list {
