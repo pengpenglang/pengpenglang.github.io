@@ -134,36 +134,59 @@
     canvas.style.transform = 'translate3d(' + (pet.x - size / 2) + 'px,' + (pet.y - size / 2) + 'px,0)';
   }
 
-  // Track the actual text lines, not the empty space to the right of a short line.
-  // Re-measure only after layout changes or scrolling. The animation does no DOM reads.
+  // Measure lines only when layout changes. Scroll translates cached rectangles
+  // separately for the document, the sticky profile and fixed controls.
+  const sidebar = content.querySelector('.author-sidebar');
   const obstacles = [];
-  let measurement;
+  const lines = [];
+  let measurement, layoutDirty = true;
   function measure() {
     measurement = 0;
+    const side = sidebar.getBoundingClientRect();
+    const pageY = scrollY;
+    if (layoutDirty) {
+      layoutDirty = false;
+      lines.length = 0;
+      const add = (rect, layer) => {
+        if (!rect.width || !rect.height) return;
+        const offset = layer === 'page' ? pageY : layer === 'rail' ? -side.top : 0;
+        lines.push({ layer, left: rect.left, right: rect.right,
+          y: rect.top + offset, height: rect.height, top: 0, bottom: 0 });
+      };
+      const layerFor = el => side.width && sidebar.contains(el) ? 'rail' : 'page';
+      const text = document.createTreeWalker(content, NodeFilter.SHOW_TEXT);
+      const range = document.createRange();
+      while (text.nextNode()) {
+        const node = text.currentNode;
+        if (!node.textContent.trim() || node.parentElement.closest('script, style, [hidden], dialog')) continue;
+        range.selectNodeContents(node);
+        const layer = layerFor(node);
+        for (const rect of range.getClientRects()) add(rect, layer);
+      }
+      for (const el of document.querySelectorAll('.end-links a, .year-filter, .paper-resources a, #academic-content img')) {
+        add(el.getBoundingClientRect(), layerFor(el));
+      }
+      for (const el of document.querySelectorAll('.glass-nav, #section-links, .theme-toggle, .guppy-chat, .guppy-chat__toggle')) {
+        add(el.getBoundingClientRect(), 'fixed');
+      }
+    }
     obstacles.length = 0;
     const limit = water.clientHeight + pet.size;
-    const add = rect => {
-      if (rect.width && rect.height && rect.bottom >= -pet.size && rect.top <= limit) {
-        obstacles.push(rect);
-      }
-    };
-    const text = document.createTreeWalker(content, NodeFilter.SHOW_TEXT);
-    const range = document.createRange();
-    while (text.nextNode()) {
-      const node = text.currentNode;
-      if (!node.textContent.trim() || node.parentElement.closest('script, style, [hidden]')) continue;
-      range.selectNodeContents(node);
-      for (const rect of range.getClientRects()) add(rect);
-    }
-    for (const el of document.querySelectorAll('.glass-nav, #section-links, .theme-toggle, .guppy-chat, .guppy-chat__toggle, .end-links a, .year-filter, .paper-resources a, #academic-content img')) {
-      add(el.getBoundingClientRect());
+    for (const line of lines) {
+      line.top = line.y + (line.layer === 'page' ? -pageY : line.layer === 'rail' ? side.top : 0);
+      line.bottom = line.top + line.height;
+      if (line.bottom >= -pet.size && line.top <= limit) obstacles.push(line);
     }
     shade();
     updateGrabCursor();
   }
 
-  function scheduleMeasure() {
+  function scheduleScroll() {
     if (!measurement) measurement = requestAnimationFrame(measure);
+  }
+  function scheduleMeasure() {
+    layoutDirty = true;
+    scheduleScroll();
   }
 
   function shade() {
@@ -171,11 +194,13 @@
     for (const rect of obstacles) {
       const dx = Math.max(rect.left - pet.x, pet.x - rect.right, 0);
       const dy = Math.max(rect.top - pet.y, pet.y - rect.bottom, 0);
-      distance = Math.min(distance, Math.hypot(dx, dy));
+      if (dx >= distance || dy >= distance) continue;
+      distance = Math.min(distance, Math.sqrt(dx * dx + dy * dy));
       if (distance === 0) break;
     }
     const t = clamp((distance / pet.size - .19) / .36, 0, 1);
-    canvas.style.opacity = pet.minOpacity + (1 - pet.minOpacity) * t * t * (3 - 2 * t);
+    const opacity = pet.minOpacity + (1 - pet.minOpacity) * t * t * (3 - 2 * t);
+    if (opacity !== pet.opacity) canvas.style.opacity = pet.opacity = opacity;
   }
 
   function destination() {
@@ -203,6 +228,8 @@
     const width = water.clientWidth, height = water.clientHeight;
     if (!width || !height) return;
     const dark = document.documentElement.dataset.theme === 'dark';
+    if (pet.width === width && pet.height === height && pet.dark === dark && pet.dpr === devicePixelRatio) return;
+    Object.assign(pet, { width, height, dpr: devicePixelRatio });
     const size = Math.min(clamp(width * .087, 98, 230), height * .34, width * .35);
     const r = size / 2;
     pet.size = size;
@@ -307,8 +334,10 @@
   for (const el of document.querySelectorAll('#academic-content, .author-sidebar, #section-links, .guppy-chat, .end-links')) {
     regions.observe(el);
   }
-  window.addEventListener('scroll', scheduleMeasure, { passive: true });
+  window.addEventListener('scroll', scheduleScroll, { passive: true });
   document.fonts.ready.then(scheduleMeasure);
+  document.fonts.addEventListener('loadingdone', scheduleMeasure);
+  content.addEventListener('load', scheduleMeasure, true);
   document.addEventListener('visibilitychange', play);
   still.addEventListener('change', play);
   const modalObserver = new MutationObserver(play);

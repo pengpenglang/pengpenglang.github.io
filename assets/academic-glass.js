@@ -119,7 +119,35 @@
       } catch { /* Try the next source, then retain the bundled counts. */ }
     }
   }
-  refreshMetrics();
+  // The first paint only needs the static profile. Defer enhancements until idle.
+  function whenIdle(fn) {
+    if ('requestIdleCallback' in window) window.requestIdleCallback(fn, { timeout: 1200 });
+    else setTimeout(fn, 100);
+  }
+  whenIdle(refreshMetrics);
+  const ocean = document.querySelector('[data-ocean]');
+  if (ocean) whenIdle(() => {
+    const script = document.createElement('script');
+    script.src = ocean.dataset.ocean;
+    document.head.append(script);
+  });
+
+  // Animate only initially offscreen images. They remain visible without JS.
+  if ('IntersectionObserver' in window && !reduced.matches) {
+    const reveal = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        reveal.unobserve(entry.target);
+        if (!reduced.matches) entry.target.animate(
+          [{ opacity: .55, transform: 'translateY(5px)' }, { opacity: 1, transform: 'none' }],
+          { duration: 230, easing: 'ease-out' }
+        );
+      }
+    });
+    for (const art of document.querySelectorAll('.paper-art, .institution-logo')) {
+      if (art.getBoundingClientRect().top >= innerHeight) reveal.observe(art);
+    }
+  }
 
   // Keep the full list accessible when JavaScript or native dialogs are unavailable.
   const newsArchive = document.getElementById('news-archive');
@@ -264,12 +292,21 @@
     sidebar.style.setProperty('--rail-height', sidebar.offsetHeight + 'px');
   }).observe(sidebar);
 
+  // Process only the latest hover position per display frame.
+  let pendingHover, hoverFrame;
   document.addEventListener('pointermove', event => {
     if (event.pointerType !== 'mouse' || reduced.matches) return;
-    const surface = event.target.closest('.glass-nav, .theme-toggle, .year-filter, .academic-row');
-    if (!surface) return;
-    const bounds = surface.getBoundingClientRect();
-    surface.style.setProperty('--light', event.clientX - bounds.left + 'px');
-    surface.style.setProperty('--light-y', event.clientY - bounds.top + 'px');
+    pendingHover = event;
+    if (hoverFrame) return;
+    hoverFrame = requestAnimationFrame(() => {
+      hoverFrame = 0;
+      const { target, clientX, clientY } = pendingHover;
+      pendingHover = null;
+      const surface = target.closest('.glass-nav, .theme-toggle, .year-filter, .academic-row');
+      if (!surface) return;
+      const bounds = surface.getBoundingClientRect();
+      surface.style.setProperty('--light', clientX - bounds.left + 'px');
+      surface.style.setProperty('--light-y', clientY - bounds.top + 'px');
+    });
   }, { passive: true });
 })();

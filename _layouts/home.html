@@ -30,11 +30,10 @@
     <link rel="stylesheet" href="{{ '/assets/sections.css' | relative_url }}?v={{ revision }}">
     <link rel="stylesheet" href="{{ '/assets/guppy-chat.css' | relative_url }}?v={{ revision }}">
     <script defer src="{{ '/assets/academic-glass.js' | relative_url }}?v={{ revision }}"></script>
-    <script defer src="{{ '/assets/ascii-ocean.js' | relative_url }}?v={{ revision }}"></script>
     <script defer src="{{ '/assets/js/guppy-chat.js' | relative_url }}?v={{ revision }}"></script>
   </head>
   <body>
-    <div id="guppy-water" aria-hidden="true"></div>
+    <div id="guppy-water" data-ocean="{{ '/assets/ascii-ocean.js' | relative_url }}?v={{ revision }}" aria-hidden="true"></div>
     {% include home-nav.html %}
     <div id="academic-content">
       <div id="about-me">
