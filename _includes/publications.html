@@ -16,12 +16,12 @@
   </div>
   <ol class="academic-list">
     {% for paper in site.data.publications %}
-      {% assign figure = paper.image | prepend: '/assets/images/' | relative_url %}
+      {% assign figure = paper.image | prepend: '/assets/images/' %}
       <li class="academic-row paper-row" data-year="{{ paper.year }}">
         <div class="paper-art">
           <span class="venue-badge">{{ paper.venue | escape }}</span>
-          <a class="zoom-figure" data-preview="image" href="{{ figure }}" target="_blank" rel="noopener noreferrer" aria-label="Enlarge figure for {{ paper.title | escape }}">
-            <img src="{{ figure }}" alt="{{ paper.title | escape }}" loading="lazy">
+          <a class="zoom-figure" data-preview="image" href="{{ figure | relative_url }}" target="_blank" rel="noopener noreferrer" aria-label="Enlarge figure for {{ paper.title | escape }}">
+            {% include site-image.html src=figure alt=paper.title sizes="(max-width: 440px) calc(100vw - 40px), 400px" %}
           </a>
         </div>
         <div class="paper-details">
@@ -34,8 +34,11 @@
           <ul class="paper-resources" aria-label="Resources for {{ paper.title | escape }}">
             {% for link in paper.links %}
               {% assign extension = link.url | split: '?' | first | split: '#' | first | split: '.' | last | downcase %}
+              {% assign resource_name = link.url | split: '/' | last %}
+              {% assign poster = site.data.responsive_images[resource_name].variants.first %}
               <li>
                 <a href="{{ link.url | relative_url | escape }}" target="_blank" rel="noopener noreferrer"
+                   {% if link.label == 'Poster' and poster %}data-screen="{{ poster.file | prepend: '/assets/images/web/' | relative_url }}"{% endif %}
                    {% if link.preview %}data-preview="comic" data-prefix="{{ link.preview | relative_url | escape }}" data-pages="{{ link.pages }}"
                    {% elsif extension == "mp4" or extension == "webm" %}data-preview="video"
                    {% elsif extension == "jpg" or extension == "png" or extension == "webp" %}data-preview="image"{% endif %}>

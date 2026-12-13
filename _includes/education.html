@@ -6,7 +6,8 @@
   <ol class="academic-list">
     {% for study in site.data.education %}
       <li class="academic-row institution-row">
-        <img class="institution-logo" src="{{ study.logo | prepend: '/assets/images/' | relative_url }}" width="52" height="52" alt="">
+        {% assign school_logo = study.logo | prepend: '/assets/images/' %}
+        {% include site-image.html src=school_logo class="institution-logo" width=52 height=52 alt="" sizes="54px" %}
         <div>
           <div class="institution-heading">
             <h3><a href="{{ study.url | escape }}" target="_blank" rel="noopener noreferrer">{{ study.university | escape }}</a></h3>

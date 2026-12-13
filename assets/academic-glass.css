@@ -69,6 +69,8 @@ html[data-theme="dark"] {
   --shadow: 0 5px 16px #0002;
 }
 *, *::before, *::after { box-sizing: border-box; }
+.site-image, .site-image img { display: block; }
+.site-image source { display: none; }
 [hidden] { display: none !important; }
 html { scroll-behavior: smooth; }
 body {
@@ -257,7 +259,7 @@ button:disabled { cursor: default; }
   border-radius: 50%;
   overflow: hidden;
 }
-.portrait img { display: block; width: 100%; height: auto; border-radius: inherit; }
+.portrait img { display: block; width: 100%; height: auto; border-radius: 50%; }
 .identity { width: 175px; max-width: 100%; text-align: center; }
 .identity h1 { color: var(--ink); margin: 12px 0 4px; font-size: 23px; line-height: 1.18; letter-spacing: -.04em; }
 .signature { display: block; width: 96px; height: auto; mix-blend-mode: multiply; margin: 5px auto 8px; }

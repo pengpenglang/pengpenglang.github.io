@@ -13,7 +13,8 @@
         <span class="friend-affiliation">
           <span class="friend-role">{% if friend.emoji %}<span aria-hidden="true">{{ friend.emoji | escape }}</span> {% endif %}{{ friend.role | escape }}</span>
           <a href="{{ friend.university_url | escape }}" target="_blank" rel="noopener noreferrer">
-            <img src="{{ friend.logo | prepend: '/assets/images/' | relative_url }}" alt="" width="20" height="20" loading="lazy">
+            {% assign friend_logo = friend.logo | prepend: '/assets/images/' %}
+            {% include site-image.html src=friend_logo width=20 height=20 alt="" sizes="20px" %}
             {{ friend.affiliation | escape }}
           </a>
         </span>

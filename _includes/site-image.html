@@ -1,0 +1,12 @@
+{%- assign filename = include.src | split: '/' | last -%}
+{%- assign meta = site.data.responsive_images[filename] -%}
+<picture class="site-image">
+  {%- if meta -%}
+    <source type="image/webp" sizes="{{ include.sizes | default: '100vw' }}"
+      srcset="{% for variant in meta.variants %}{{ variant.file | prepend: '/assets/images/web/' | relative_url }} {{ variant.width }}w{% unless forloop.last %}, {% endunless %}{% endfor %}">
+  {%- endif -%}
+  <img src="{{ include.src | relative_url | escape }}" alt="{{ include.alt | escape }}"
+       {% if include.class %}class="{{ include.class }}"{% endif %}
+       {% if include.width or meta %}width="{{ include.width | default: meta.width }}" height="{{ include.height | default: meta.height }}"{% endif %}
+       decoding="async" {% if include.priority %}fetchpriority="high"{% else %}loading="lazy"{% endif %}>
+</picture>

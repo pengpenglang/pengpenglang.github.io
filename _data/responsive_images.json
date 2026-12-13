@@ -1,0 +1,154 @@
+{
+  "avatar.jpg": {
+    "width": 800,
+    "height": 1280,
+    "variants": [
+      {
+        "file": "avatar-160.webp",
+        "width": 160
+      },
+      {
+        "file": "avatar-360.webp",
+        "width": 360
+      },
+      {
+        "file": "avatar-540.webp",
+        "width": 540
+      }
+    ]
+  },
+  "signature.png": {
+    "width": 2183,
+    "height": 963,
+    "variants": [
+      {
+        "file": "signature-300.webp",
+        "width": 300
+      }
+    ]
+  },
+  "GaitSnippet.png": {
+    "width": 2017,
+    "height": 1074,
+    "variants": [
+      {
+        "file": "GaitSnippet-400.webp",
+        "width": 400
+      },
+      {
+        "file": "GaitSnippet-800.webp",
+        "width": 800
+      },
+      {
+        "file": "GaitSnippet-1200.webp",
+        "width": 1200
+      }
+    ]
+  },
+  "GaT.png": {
+    "width": 2802,
+    "height": 1417,
+    "variants": [
+      {
+        "file": "GaT-400.webp",
+        "width": 400
+      },
+      {
+        "file": "GaT-800.webp",
+        "width": 800
+      },
+      {
+        "file": "GaT-1200.webp",
+        "width": 1200
+      }
+    ]
+  },
+  "DPGait.png": {
+    "width": 2980,
+    "height": 1564,
+    "variants": [
+      {
+        "file": "DPGait-400.webp",
+        "width": 400
+      },
+      {
+        "file": "DPGait-800.webp",
+        "width": 800
+      },
+      {
+        "file": "DPGait-1200.webp",
+        "width": 1200
+      }
+    ]
+  },
+  "bnu.svg": {
+    "width": 220,
+    "height": 220,
+    "variants": [
+      {
+        "file": "bnu-150.webp",
+        "width": 150
+      }
+    ]
+  },
+  "cugb.svg": {
+    "width": 2167,
+    "height": 2220,
+    "variants": [
+      {
+        "file": "cugb-150.webp",
+        "width": 150
+      }
+    ]
+  },
+  "zju.svg": {
+    "width": 750,
+    "height": 750,
+    "variants": [
+      {
+        "file": "zju-150.webp",
+        "width": 150
+      }
+    ]
+  },
+  "fdu.svg": {
+    "width": 1348,
+    "height": 1345,
+    "variants": [
+      {
+        "file": "fdu-150.webp",
+        "width": 150
+      }
+    ]
+  },
+  "uq.svg": {
+    "width": 790,
+    "height": 790,
+    "variants": [
+      {
+        "file": "uq-150.webp",
+        "width": 150
+      }
+    ]
+  },
+  "GaitSnippet_poster.jpg": {
+    "width": 9106,
+    "height": 12873,
+    "variants": [
+      {
+        "file": "GaitSnippet_poster-2400.webp",
+        "width": 2400
+      }
+    ]
+  },
+  "GaT_poster.jpg": {
+    "width": 9934,
+    "height": 14042,
+    "variants": [
+      {
+        "file": "GaT_poster-2400.webp",
+        "width": 2400
+      }
+    ]
+  }
+}

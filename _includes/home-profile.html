@@ -2,11 +2,11 @@
 <aside class="author-sidebar" aria-labelledby="profile-name">
   <div class="author-overview">
     <div class="portrait">
-      <img src="{{ author.avatar | relative_url }}" width="800" height="1280" alt="{{ author.name | escape }}" fetchpriority="high">
+      {% include site-image.html src=author.avatar alt=author.name sizes="(max-width: 1199px) 75px, 163px" priority=true %}
     </div>
     <div class="identity">
       <h1 id="profile-name">{{ author.name | escape }}</h1>
-      <img class="signature" src="{{ '/assets/images/signature.png' | relative_url }}" alt="Signature" width="108" height="48">
+      {% include site-image.html src="/assets/images/signature.png" class="signature" alt="Signature" sizes="96px" %}
       <div class="profile-location"><span aria-hidden="true">📍</span><span>{{ author.location | escape }}</span></div>
     </div>
     <nav class="profile-links" aria-label="Contact and profiles">

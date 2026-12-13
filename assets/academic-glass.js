@@ -211,7 +211,7 @@
     failed.hidden = true;
     image.hidden = false;
     zoom.disabled = false;
-    image.src = source.dataset.prefix ? source.dataset.prefix + '-' + page + '.jpg' : source.href;
+    image.src = source.dataset.prefix ? source.dataset.prefix + '-' + page + '.jpg' : (source.dataset.screen || source.href);
     frame.scrollTo(0, 0);
   }
 
@@ -224,6 +224,10 @@
   }
   function previewError(event) {
     if (!viewer.open || event.target.hidden) return;
+    if (event.target === image && source.dataset.screen && image.src !== source.href) {
+      image.src = source.href;
+      return;
+    }
     event.target.hidden = true;
     failed.hidden = false;
     zoom.disabled = true;

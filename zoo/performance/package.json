@@ -1,0 +1,11 @@
+{
+  "name": "homepage-image-build",
+  "private": true,
+  "scripts": {
+    "build": "node images.cjs",
+    "test": "node check.cjs"
+  },
+  "dependencies": {
+    "sharp": "0.34.5"
+  }
+}
