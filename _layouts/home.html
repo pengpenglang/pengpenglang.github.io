@@ -76,7 +76,8 @@
       <p class="preview-error" role="alert" hidden>Preview unavailable. Use ↗ to open the original file.</p>
     </dialog>
     {% include guppy-chat.html %}
-    {% if jekyll.environment == 'production' and site.google_analytics_id %}
+    {% assign scholar_account = author.googlescholar | split: 'user=' | last | split: '&' | first %}
+    {% if jekyll.environment == 'production' and site.google_analytics_id and site.google_analytics_id != scholar_account %}
       {% include analytics.html %}
     {% endif %}
   </body>
