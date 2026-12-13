@@ -67,8 +67,34 @@ include:
 - _pages
 - files
 exclude:
+- zoo
 - docs
 - google_scholar_crawler
+- README.md
+# Keep unused theme files and optional artwork out of the published site.
+- assets/css/academicons.css
+- assets/css/collapse.css
+- assets/css/main.scss
+- assets/css/intro-story.css
+- assets/js/_main.js
+- assets/js/collapse.js
+- assets/js/main.min.js
+- assets/js/plugins
+- assets/js/vendor
+- assets/js/intro-story.js
+- assets/js/motion.js
+- assets/images/500x300.png
+- assets/images/intro-*.webp
+- assets/images/cursor-buddy.svg
+- assets/images/cursor-splash.svg
+- assets/images/footer-dunes.webp
+- assets/guppy/guppy.png
+- assets/fonts/fa-regular-*
+- assets/fonts/fa-*.eot
+- assets/fonts/fa-*.svg
+- assets/fonts/fa-*.ttf
+- assets/fonts/fa-*.woff
+# Development files
 - "*.sublime-project"
 - "*.sublime-workspace"
 - .asset-cache
@@ -83,16 +109,11 @@ exclude:
 - LICENSE
 - README
 - Rakefile
-- assets/js/_main.js
-- assets/js/plugins
-- assets/js/vendor
 - config
 - gulpfile.js
 - log
 - node_modules
 - package.json
-- run_server.ps1
-- run_server.sh
 - tmp
 - vendor
 keep_files:
@@ -118,21 +139,6 @@ kramdown:
   toc_levels: 1..6
   smart_quotes: lsquo,rsquo,ldquo,rdquo
   enable_coderay: false
-
-# Defaults
-defaults:
-# _pages
-- scope:
-    path: ""
-    type: pages
-  values:
-    layout: default
-    author_profile: true
-
-# Sass/SCSS
-sass:
-  sass_dir: _sass
-  style: compressed # http://sass-lang.com/documentation/file.SASS_REFERENCE.html#output_style
 
 # Outputting
 permalink: /:categories/:title/

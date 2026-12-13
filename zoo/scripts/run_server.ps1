@@ -18,7 +18,7 @@ if (-not (Test-Path "$rubyBin\bundle.bat" -PathType Leaf)) {
 }
 
 $previousPath = $env:PATH
-Push-Location -LiteralPath $PSScriptRoot
+Push-Location -LiteralPath (Join-Path $PSScriptRoot '../..')
 try {
     $env:PATH = "$rubyBin;$previousPath"
     & "$rubyBin\bundle.bat" exec jekyll serve --livereload --host 127.0.0.1
