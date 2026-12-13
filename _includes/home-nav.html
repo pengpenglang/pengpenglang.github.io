@@ -1,0 +1,20 @@
+<div class="reading-progress" aria-hidden="true"></div>
+<header class="glass-header">
+  <nav class="glass-nav" aria-label="Page sections">
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="section-links">
+      <span>About</span>
+      <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="m3 6 5 5 5-5"/></svg>
+    </button>
+    <div id="section-links">
+      <span class="glass-nav-indicator" aria-hidden="true"></span>
+      <a href="#about-me" aria-current="location">About</a>
+      {% for item in site.data.navigation.main %}
+        <a href="{{ item.url | remove_first: '/' }}">{{ item.title | escape }}</a>
+      {% endfor %}
+    </div>
+  </nav>
+  <button class="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false">
+    <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 13A8.5 8.5 0 0 1 11 3.5 8.5 8.5 0 1 0 20.5 13Z"/></svg>
+    <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg>
+  </button>
+</header>

@@ -1,0 +1,35 @@
+<section class="page-section" id="education" aria-labelledby="education-heading">
+  <h2 id="education-heading">
+    <span class="section-emoji" aria-hidden="true">{{ item.emoji | escape }}</span>
+    <span id="-educations"><span id="experience"><span id="-experience">Education</span></span></span>
+  </h2>
+  <ol class="academic-list">
+    {% for study in site.data.education %}
+      <li class="academic-row institution-row">
+        <img class="institution-logo" src="{{ study.logo | prepend: '/assets/images/' | relative_url }}" width="52" height="52" alt="">
+        <div>
+          <div class="institution-heading">
+            <h3><a href="{{ study.url | escape }}" target="_blank" rel="noopener noreferrer">{{ study.university | escape }}</a></h3>
+            <span class="academic-date">
+              <time datetime="{{ study.start }}">{{ study.start | replace: '-', '.' }}</time> –
+              {% if study.end %}<time datetime="{{ study.end }}">{{ study.end | replace: '-', '.' }}</time>{% else %}Present{% endif %}
+            </span>
+          </div>
+          <p>
+            {{ study.degree | escape }}
+            {% if study.lab %} · <a href="{{ study.lab_url | escape }}" target="_blank" rel="noopener noreferrer">{{ study.lab | escape }}</a>{% endif %}
+            {% if study.gpa %} · GPA {{ study.gpa | escape }}{% endif %}
+          </p>
+          {% if study.supervisor %}
+            <p class="study-advisors">
+              Supervisor <a href="{{ study.supervisor_url | escape }}" target="_blank" rel="noopener noreferrer">{{ study.supervisor | escape }}</a>
+              {% if study.co_advisor %} · Co-Advisor <a href="{{ study.co_advisor_url | escape }}" target="_blank" rel="noopener noreferrer">{{ study.co_advisor | escape }}</a>{% endif %}
+            </p>
+          {% endif %}
+          {% assign roles = site.data.experience | where: "school", study.id %}
+          {% if roles.size > 0 %}{% include experience.html roles=roles %}{% endif %}
+        </div>
+      </li>
+    {% endfor %}
+  </ol>
+</section>

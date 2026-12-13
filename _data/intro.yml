@@ -1,0 +1,30 @@
+# Use one of the local backgrounds in assets/images/intro-*.webp.
+- backdrop: dawn
+  effect: flock
+  seconds: 8
+  portrait: true
+  title:
+    en: Wenpeng Lang
+    zh: Wenpeng Lang
+  text:
+    en: I’m a first-year Ph.D. student in Computer Science and Technology at Zhejiang University. I work with Prof. Yusheng Liu at CAD&CG.
+    zh: 我是浙江大学计算机科学与技术专业的博士一年级学生，在 CAD&CG 学习，导师是 Yusheng Liu 教授。
+- backdrop: life
+  effect: life
+  seconds: 10
+  title:
+    en: What can we learn from a walk?
+    zh: 从步态中能读出什么？
+  text:
+    en: My research focuses on biometric recognition and human pose estimation. In my work on gait recognition, I study how to represent motion using dense pose points and short sequences of actions.
+    zh: 我主要研究生物特征识别和人体姿态估计。在步态识别中，我关注如何用密集姿态点和短时动作片段来表示人的运动。
+- backdrop: horizon
+  effect: network
+  seconds: 8
+  title:
+    en: Beyond research
+    zh: 研究之外
+  text:
+    en: I enjoy swimming, badminton, playing guitar, painting and gaming. If we share an interest, I’d love to hear from you.
+    zh: 我喜欢游泳、打羽毛球、弹吉他、画画和玩游戏。如果你也有相同的兴趣，欢迎来信交流。
+  contact: true

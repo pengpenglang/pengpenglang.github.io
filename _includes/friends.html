@@ -1,0 +1,24 @@
+<section class="page-section" id="friends" aria-labelledby="friends-heading">
+  <h2 id="friends-heading">
+    <span class="section-emoji" aria-hidden="true">{{ item.emoji | escape }}</span>
+    <span id="-friends">Friends</span>
+  </h2>
+  <p class="friends-intro">{{ site.data.friends.intro | escape }}</p>
+  <ul class="academic-list">
+    {% for friend in site.data.friends.people %}
+      <li class="academic-row friend-row">
+        <a class="friend-name" href="{{ friend.url | escape }}" target="_blank" rel="noopener noreferrer">
+          {{ friend.name | escape }} <span aria-hidden="true">↗</span>
+        </a>
+        <span class="friend-affiliation">
+          <span class="friend-role">{% if friend.emoji %}<span aria-hidden="true">{{ friend.emoji | escape }}</span> {% endif %}{{ friend.role | escape }}</span>
+          <a href="{{ friend.university_url | escape }}" target="_blank" rel="noopener noreferrer">
+            <img src="{{ friend.logo | prepend: '/assets/images/' | relative_url }}" alt="" width="20" height="20" loading="lazy">
+            {{ friend.affiliation | escape }}
+          </a>
+        </span>
+        <span class="friend-interests">{{ friend.interests | escape }}</span>
+      </li>
+    {% endfor %}
+  </ul>
+</section>

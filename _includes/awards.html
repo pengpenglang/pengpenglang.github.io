@@ -1,0 +1,15 @@
+<section class="page-section" id="awards" aria-labelledby="awards-heading">
+  <h2 id="awards-heading">
+    <span class="section-emoji" aria-hidden="true">{{ item.emoji | escape }}</span>
+    <span id="-awards">Awards</span>
+  </h2>
+  <ul class="academic-list award-grid">
+    {% for award in site.data.awards %}
+      <li class="academic-row award-row">
+        <a href="{{ award.url | escape }}" target="_blank" rel="noopener noreferrer">{{ award.competition | escape }}</a>
+        <span>{% if award.emoji %}<span aria-hidden="true">{{ award.emoji | escape }}</span> {% endif %}{{ award.distinction | escape }}</span>
+        <span class="academic-date">{{ award.years | escape }}</span>
+      </li>
+    {% endfor %}
+  </ul>
+</section>

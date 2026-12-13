@@ -1,0 +1,20 @@
+- month: "2026-01"
+  emoji: "🥳"
+  flag: "🇧🇷"
+  venue: "ICLR 2026"
+  text: One paper has been accepted by @venue@ (CCF-A, Co-Author).
+- month: "2025-12"
+  emoji: "🤓"
+  flag: "🇨🇳"
+  venue: "Gait 2025"
+  text: Invited talk at @venue@ hosted by [Chao Fan](https://ai.szu.edu.cn/info/1103/2670.htm) at Shenzhen University.
+- month: "2025-11"
+  emoji: "🥳"
+  flag: "🇸🇬"
+  venue: "AAAI 2026"
+  text: One paper has been accepted by @venue@ (CCF-A, 1st Student Author).
+- month: "2025-07"
+  emoji: "🥳"
+  flag: "🇮🇪"
+  venue: "ACM MM 2025"
+  text: One paper has been accepted by @venue@ (CCF-A, Oral, 1st Author).

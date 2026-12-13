@@ -1,0 +1,50 @@
+intro: I'm fortunate to have made friends and co-authors who share similar interests during my studies!
+people:
+  - name: Junhao Hou
+    emoji: "👦🏻"
+    url: https://attractor.do/
+    role: Ph.D.
+    affiliation: ZJU
+    university_url: https://www.zju.edu.cn/
+    logo: zju.svg
+    interests: Intelligent CAD, Geometric Modeling and Physical Intelligence
+  - name: Qingyuan Cai
+    emoji: "👦🏻"
+    url: https://andyen512.github.io/
+    role: Ph.D.
+    affiliation: BNU
+    university_url: https://www.bnu.edu.cn/
+    logo: bnu.svg
+    interests: 3D Human Pose Estimation, Biometrics, Diffusion Models and Embodied AI
+  - name: Qiannan Guo
+    emoji: "👧🏻"
+    url: https://luckyg-1203.github.io/
+    role: Ph.D.
+    affiliation: BNU
+    university_url: https://www.bnu.edu.cn/
+    logo: bnu.svg
+    interests: Human-Centered Computer Vision, Autonomous Driving
+  - name: Yang Fu
+    emoji: "👦🏻"
+    url: https://www.yangfu.site/
+    role: Ph.D.
+    affiliation: FDU
+    university_url: https://www.fudan.edu.cn/
+    logo: fdu.svg
+    interests: Generative Models, Reinforcement Learning and Human Motion Analysis
+  - name: Chenye Wang
+    emoji: "👦🏻"
+    url: https://chenye2001.github.io/chenye.wang.github.io/
+    role: Ph.D.
+    affiliation: HKUST
+    university_url: https://hkust.edu.hk/
+    logo: hkust.svg
+    interests: Human-Centered Computer Vision, Multi-Modal Learning and VLA Models
+  - name: Junbo Zhao
+    emoji: "👦🏻"
+    url: https://bestjob2000.github.io/
+    role: Ph.D.
+    affiliation: UQ
+    university_url: https://www.uq.edu.au/
+    logo: uq.svg
+    interests: Educational AI, Multi-Modal LLM and Computer Vision

@@ -1,0 +1,83 @@
+# Place the main paper or preprint first. Its URL also opens from the title.
+- title: "GaitSnippet: Gait Recognition Beyond Unordered Sets and Ordered Sequences"
+  venue: ICLR 2026
+  year: 2026
+  image: GaitSnippet.png
+  authors:
+    - Saihui Hou
+    - Chenye Wang
+    - Wenpeng Lang
+    - Zhengxiang Lan
+    - Yongzhen Huang
+  dagger: Yongzhen Huang
+  links:
+    - label: Paper
+      url: https://arxiv.org/pdf/2508.07782
+    - label: Poster
+      url: /assets/images/GaitSnippet_poster.jpg
+    - label: Comic
+      url: /assets/images/GaitSnippet_comic.pdf
+      preview: /assets/images/comics/GaitSnippet
+      pages: 5
+  summary: >-
+    We propose GaitSnippet, a snippet-based approach to gait recognition.
+    It treats a gait sequence as a collection of individual actions to capture temporal context at multiple scales.
+    Our sampling and modeling methods achieve state-of-the-art performance using only a 2D CNN backbone.
+
+- title: "Gait Transformer: End-to-End Transformer Backbone for Gait Recognition"
+  venue: AAAI 2026
+  year: 2026
+  image: GaT.png
+  authors:
+    - Saihui Hou
+    - Wenpeng Lang
+    - Jilong Wang
+    - Yan Huang
+    - Liang Wang
+    - Yongzhen Huang
+  dagger: Yongzhen Huang
+  links:
+    - label: Paper
+      url: https://ojs.aaai.org/index.php/AAAI/article/view/42479
+    - label: Poster
+      url: /assets/images/GaT_poster.jpg
+    - label: Comic
+      url: /assets/images/GaT_comic.pdf
+      preview: /assets/images/comics/GaT
+      pages: 5
+  summary: >-
+    We propose GaT, an end-to-end Transformer for gait recognition.
+    It addresses spatial-temporal dynamics, fine-grained motion, and data scarcity through
+    hybrid patch embedding with group-batch normalization, a decomposed token mixer for context
+    dependencies, and a hybrid positional encoding strategy.
+    GaT achieves state-of-the-art performance on popular datasets without pretraining.
+
+- title: "Beyond Sparse Keypoints: Dense Pose Modeling for Robust Gait Recognition"
+  venue: ACM MM 2025 Oral
+  year: 2025
+  image: DPGait.png
+  authors:
+    - Wenpeng Lang
+    - Saihui Hou
+    - Yongzhen Huang
+  dagger: Yongzhen Huang
+  links:
+    - label: Paper
+      url: https://dl.acm.org/doi/10.1145/3746027.3755685
+    - label: Website
+      url: https://dpgait.github.io/
+    - label: Video
+      url: https://dpgait.github.io/static/videos/DPGait.mp4
+    - label: Code
+      url: https://github.com/DPGait/DPGait
+    - label: Model
+      url: https://huggingface.co/pengpenglang/DPGait-Models
+    - label: Comic
+      url: /assets/images/DPGait_comic.pdf
+      preview: /assets/images/comics/DPGait
+      pages: 5
+  summary: >-
+    We propose DPGait, a dense pose-based method that addresses the limitations of sparse keypoints.
+    We extend upstream pose estimation to produce dense human pose points and use a
+    divide-and-conquer architecture for downstream modeling. DPGait achieves state-of-the-art
+    performance across three datasets, demonstrating its effectiveness in complex scenarios.

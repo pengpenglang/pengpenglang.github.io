@@ -3,11 +3,14 @@
   if (!root) return;
 
   const modelBase = root.dataset.modelBase;
+  const runtimeBase = modelBase + "/ort-1.21.0";
   const toggle = document.getElementById("guppy-chat-toggle");
   const panel = document.getElementById("guppy-chat-panel");
   const closeBtn = document.getElementById("guppy-chat-close");
   const samplesEl = document.getElementById("guppy-chat-samples");
   const logEl = document.getElementById("guppy-chat-log");
+  const statusEl = document.getElementById("guppy-chat-status");
+  const readyText = statusEl.textContent.trim();
   const formEl = document.getElementById("guppy-chat-form");
   const inputEl = document.getElementById("guppy-chat-input");
   const sendBtn = document.getElementById("guppy-chat-send");
@@ -15,12 +18,6 @@
   const CONFIG = {
     vocab_size: 4096,
     max_seq_len: 128,
-    d_model: 384,
-    n_layers: 6,
-    n_heads: 6,
-    ffn_hidden: 768,
-    pad_id: 0,
-    bos_id: 1,
     eos_id: 2,
   };
   const GEN = { temperature: 0.7, top_k: 50, max_tokens: 32 };
@@ -34,54 +31,70 @@
   toggle.addEventListener("click", openPanel);
   closeBtn.addEventListener("click", closePanel);
   formEl.addEventListener("submit", onSubmit);
+  root.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && !panel.hidden) closePanel();
+  });
 
   root.querySelectorAll(".guppy-chat__pill").forEach((pill) => {
     pill.addEventListener("click", function () {
-      openPanel();
       inputEl.value = pill.dataset.msg || "";
       inputEl.focus();
     });
   });
 
   function openPanel() {
-    if (!panel.hidden) {
-      inputEl.focus();
-      return;
-    }
     panel.hidden = false;
-    root.classList.add("is-open");
+    toggle.hidden = true;
     toggle.setAttribute("aria-expanded", "true");
-    ensureLoaded().then(() => inputEl.focus());
+    if (isGenerating) closeBtn.focus();
+    else inputEl.focus();
+    ensureLoaded();
   }
 
   function closePanel() {
     panel.hidden = true;
-    root.classList.remove("is-open");
+    toggle.hidden = false;
     toggle.setAttribute("aria-expanded", "false");
+    toggle.focus();
+  }
+
+  async function fetchAsset(url) {
+    const response = await fetch(url);
+    if (!response.ok) throw new Error("Could not load " + url + " (" + response.status + ")");
+    return response;
+  }
+
+  async function loadModel() {
+    // Jekyll 3 may serve .wasm with a generic MIME type. Pass the bytes directly.
+    const [runtime, wasm, vocabulary, model] = await Promise.all([
+      import(runtimeBase + "/ort.wasm.min.mjs"),
+      fetchAsset(runtimeBase + "/ort-wasm-simd-threaded.wasm").then((r) => r.arrayBuffer()),
+      fetchAsset(modelBase + "/tokenizer.json").then((r) => r.json()),
+      fetchAsset(modelBase + "/model.onnx").then((r) => r.arrayBuffer()),
+    ]);
+    runtime.env.wasm.numThreads = 1;
+    runtime.env.wasm.wasmBinary = wasm;
+    tokenizer = buildTokenizer(vocabulary);
+    ortModule = runtime;
+    session = await runtime.InferenceSession.create(model, { executionProviders: ["wasm"] });
   }
 
   async function ensureLoaded() {
     if (session && tokenizer) return;
     if (loadingPromise) return loadingPromise;
 
-    loadingPromise = (async function () {
-      try {
-        ortModule = await import("https://cdn.jsdelivr.net/npm/onnxruntime-web@1.21.0/dist/ort.min.mjs");
-        ortModule.env.wasm.wasmPaths = "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.21.0/dist/";
-
-        const tokenizerResponse = await fetch(modelBase + "/tokenizer.json");
-        tokenizer = buildTokenizer(await tokenizerResponse.json());
-
-        const modelResponse = await fetch(modelBase + "/model.onnx");
-        const modelBuffer = await modelResponse.arrayBuffer();
-        session = await ortModule.InferenceSession.create(modelBuffer, {
-          executionProviders: ["wasm"],
-        });
-      } catch (error) {
+    statusEl.textContent = "Loading Guppy in your browser…";
+    loadingPromise = loadModel()
+      .then(() => {
+        statusEl.textContent = readyText;
+      })
+      .catch((error) => {
         console.error(error);
-        addMessage("fish", "blub... Peng's Guppy is still waking up.");
-      }
-    })();
+        statusEl.textContent = "Guppy couldn’t load. Send a message to retry.";
+      })
+      .finally(() => {
+        loadingPromise = null;
+      });
 
     return loadingPromise;
   }
@@ -93,19 +106,21 @@
     const text = inputEl.value.trim();
     if (!text) return;
 
-    await ensureLoaded();
-    if (!session || !tokenizer) return;
-
     isGenerating = true;
-    inputEl.value = "";
     inputEl.disabled = true;
     sendBtn.disabled = true;
     samplesEl.hidden = true;
-
-    addMessage("user", text);
-    const typingNode = addTyping();
+    let typingNode;
 
     try {
+      await ensureLoaded();
+      if (!session || !tokenizer) {
+        samplesEl.hidden = false;
+        return;
+      }
+      inputEl.value = "";
+      addMessage("user", text);
+      typingNode = addTyping();
       const prompt = "<|im_start|>user\n" + text + "<|im_end|>\n<|im_start|>assistant\n";
       const inputIds = tokenizer.encode(prompt);
       const outputIds = await generate(inputIds);
@@ -115,22 +130,21 @@
       if (reply.includes("<|im_start|>")) reply = reply.split("<|im_start|>")[0];
       reply = reply.trim() || "blub.";
 
-      typingNode.remove();
       addMessage("fish", reply);
     } catch (error) {
       console.error(error);
-      typingNode.remove();
       addMessage("fish", "blub... something went wrong in the water.");
     } finally {
+      typingNode?.remove();
       isGenerating = false;
       inputEl.disabled = false;
       sendBtn.disabled = false;
-      inputEl.focus();
+      if (!panel.hidden) inputEl.focus();
     }
   }
 
   async function generate(inputIds) {
-    let ids = inputIds.slice();
+    const ids = inputIds.slice();
 
     for (let i = 0; i < GEN.max_tokens; i++) {
       const seq = ids.slice(-CONFIG.max_seq_len);
@@ -188,6 +202,8 @@
 
       ids.push(nextId);
       if (nextId === CONFIG.eos_id) break;
+      // Give close, scroll and input events a turn between CPU-bound passes.
+      await new Promise((resolve) => setTimeout(resolve, 0));
     }
 
     return ids.slice(inputIds.length);

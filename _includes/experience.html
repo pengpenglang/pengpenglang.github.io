@@ -1,0 +1,14 @@
+<ul class="study-roles">
+  {% for role in include.roles %}
+    <li>
+      <div class="institution-heading">
+        <span class="study-role"><em>{{ role.role | escape }}</em>{% if role.url %} · <a href="{{ role.url | escape }}" target="_blank" rel="noopener noreferrer">{{ role.organization | escape }}</a>{% endif %}</span>
+        <span class="academic-date">
+          <time datetime="{{ role.start }}">{{ role.start | replace: '-', '.' }}</time> –
+          <time datetime="{{ role.end }}">{{ role.end | replace: '-', '.' }}</time>
+        </span>
+      </div>
+      {% for course in role.courses %}<p>{{ course | escape }}</p>{% endfor %}
+    </li>
+  {% endfor %}
+</ul>

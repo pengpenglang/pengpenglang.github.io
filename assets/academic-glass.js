@@ -1,0 +1,275 @@
+// Navigation and interactions adapted from the w-r-s.github.io academic theme.
+(() => {
+  const root = document.documentElement;
+  const theme = document.querySelector('.theme-toggle');
+  const mobile = matchMedia('(max-width: 860px)');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const nav = document.querySelector('.glass-nav');
+  const menu = nav.querySelector('.nav-toggle');
+  const label = menu.querySelector('span');
+  const indicator = nav.querySelector('.glass-nav-indicator');
+  const progress = document.querySelector('.reading-progress');
+  const links = [...nav.querySelectorAll('a')];
+  const sections = links.map(link => document.getElementById(link.hash.slice(1)));
+  let active;
+  let queued = false;
+
+  function updateThemeLabel() {
+    const dark = root.dataset.theme === 'dark';
+    theme.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
+    theme.setAttribute('aria-pressed', String(dark));
+  }
+  updateThemeLabel();
+  theme.addEventListener('click', () => {
+    root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    updateThemeLabel();
+    try { localStorage.setItem('pengpenglang-theme', root.dataset.theme); } catch (_) {}
+  });
+
+  function setMenu(open) {
+    menu.setAttribute('aria-expanded', String(open));
+  }
+  menu.addEventListener('click', () => setMenu(menu.getAttribute('aria-expanded') !== 'true'));
+  document.addEventListener('click', event => {
+    if (!nav.contains(event.target) || event.target.closest('a')) setMenu(false);
+  });
+  nav.addEventListener('focusout', event => {
+    if (!nav.contains(event.relatedTarget)) setMenu(false);
+  });
+  nav.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && mobile.matches) {
+      setMenu(false);
+      menu.focus();
+    }
+  });
+  mobile.addEventListener('change', () => setMenu(false));
+
+  function highlight(link) {
+    active?.removeAttribute('aria-current');
+    active = link;
+    active.setAttribute('aria-current', 'location');
+    label.textContent = active.textContent;
+    if (!mobile.matches) {
+      indicator.style.width = active.offsetWidth + 'px';
+      indicator.style.transform = 'translateX(' + active.offsetLeft + 'px)';
+    }
+  }
+  function update() {
+    queued = false;
+    const max = root.scrollHeight - innerHeight;
+    progress.style.transform = 'scaleX(' + (max > 0 ? Math.max(0, Math.min(1, scrollY / max)) : 0) + ')';
+    let current = links[0];
+    sections.forEach((section, i) => {
+      if (section.getBoundingClientRect().top <= 128) current = links[i];
+    });
+    // On a tall display the last few sections cannot scroll all the way to the header.
+    if (max > 0 && scrollY >= max - 1) {
+      const target = links.findIndex(link => link.hash === location.hash);
+      current = target >= 0 && sections[target].getBoundingClientRect().top >= 90
+        ? links[target] : links[links.length - 1];
+    }
+    if (current !== active) highlight(current);
+  }
+  function schedule() {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(update);
+  }
+  function refresh() {
+    update();
+    highlight(active);
+  }
+  addEventListener('scroll', schedule, { passive: true });
+  addEventListener('hashchange', schedule);
+  addEventListener('resize', refresh);
+  new ResizeObserver(schedule).observe(document.querySelector('main'));
+  document.fonts.ready.then(refresh);
+  update();
+
+  // Keep the built-in snapshot visible while checking the independent data branch.
+  const metrics = document.querySelector('.profile-metrics');
+  function showMetric(badge, record) {
+    const count = badge.querySelector('.metric-count');
+    if (record && record.account === badge.dataset.account &&
+        Number.isSafeInteger(record.value) && record.value >= 0 &&
+        /^\d{4}-\d{2}-\d{2}$/.test(record.checked) && record.checked >= count.dataset.checked) {
+      count.textContent = record.value;
+      count.dataset.checked = record.checked;
+    }
+    const description = badge.title.split(' · Checked ')[0];
+    badge.title = count.dataset.checked ? description + ' · Checked ' + count.dataset.checked : description;
+    badge.setAttribute('aria-label', description + ' — ' + count.textContent);
+  }
+  async function refreshMetrics() {
+    if (!metrics) return;
+    const badges = metrics.querySelectorAll('[data-metric]');
+    badges.forEach(badge => showMetric(badge));
+    const repo = metrics.dataset.repository;
+    if (!repo) return;
+    const path = 'google-scholar-stats/profile_metrics.json';
+    const urls = ['https://raw.githubusercontent.com/' + repo + '/' + path];
+    if (metrics.dataset.cdn === 'true') urls.unshift('https://cdn.jsdelivr.net/gh/' + repo + '@' + path);
+    for (const url of urls) {
+      try {
+        const response = await fetch(url, { signal: AbortSignal.timeout(5000), credentials: 'omit' });
+        if (!response.ok) continue;
+        const data = await response.json();
+        badges.forEach(badge => showMetric(badge, data[badge.dataset.metric]));
+        return;
+      } catch { /* Try the next source, then retain the bundled counts. */ }
+    }
+  }
+  refreshMetrics();
+
+  // Keep the full list accessible when JavaScript or native dialogs are unavailable.
+  const newsArchive = document.getElementById('news-archive');
+  if (newsArchive?.showModal) {
+    const news = document.querySelector('#news > .academic-list');
+    const allNews = document.getElementById('all-news');
+    const archiveList = newsArchive.querySelector('.archive-list');
+    const month = entry => entry.querySelector('time').dateTime;
+    const entries = [...news.children].sort((a, b) => month(b).localeCompare(month(a)));
+    news.replaceChildren(...entries);
+    news.classList.add('news-preview');
+    allNews.hidden = false;
+    allNews.addEventListener('click', () => {
+      archiveList.replaceChildren(...entries.map(entry => entry.cloneNode(true)));
+      newsArchive.showModal();
+      archiveList.scrollTop = 0;
+    });
+    newsArchive.addEventListener('click', event => {
+      if (event.target === newsArchive) newsArchive.close();
+    });
+  }
+
+  const filter = document.querySelector('.year-filter');
+  if (filter) {
+    const buttons = filter.querySelectorAll('button');
+    const papers = document.querySelectorAll('.paper-row');
+    filter.hidden = false;
+    filter.addEventListener('click', event => {
+      const choice = event.target.closest('button');
+      if (!choice) return;
+      const year = choice.dataset.year;
+      buttons.forEach(button => button.setAttribute('aria-pressed', String(button === choice)));
+      for (const paper of papers) {
+        paper.hidden = Boolean(year && paper.dataset.year !== year);
+        if (!paper.hidden && !reduced.matches) {
+          paper.animate([{ opacity: .35, transform: 'translateY(5px)' }, { opacity: 1, transform: 'none' }], { duration: 210 });
+        }
+      }
+    });
+  }
+
+  // Figures, comics and videos share one keyboard-accessible viewer.
+  const viewer = document.getElementById('figure-view');
+  const frame = viewer.querySelector('.preview-frame');
+  const image = frame.querySelector('img');
+  const video = frame.querySelector('video');
+  const pages = viewer.querySelector('.preview-pages');
+  const zoom = viewer.querySelector('.preview-zoom');
+  const original = viewer.querySelector('a');
+  const failed = viewer.querySelector('.preview-error');
+  let source, page, total;
+
+  function showPage(number) {
+    if (number < 1 || number > total) return;
+    page = number;
+    pages.querySelector('[role=status]').textContent = page + ' / ' + total;
+    for (const button of pages.querySelectorAll('button')) {
+      button.disabled = Number(button.dataset.step) < 0 ? page === 1 : page === total;
+    }
+    image.alt = viewer.getAttribute('aria-label') + (total > 1 ? ', page ' + page : '');
+    failed.hidden = true;
+    image.hidden = false;
+    zoom.disabled = false;
+    image.src = source.dataset.prefix ? source.dataset.prefix + '-' + page + '.jpg' : source.href;
+    frame.scrollTo(0, 0);
+  }
+
+  function setZoom(enlarged) {
+    frame.classList.toggle('enlarged', enlarged);
+    zoom.setAttribute('aria-pressed', String(enlarged));
+    zoom.setAttribute('aria-label', enlarged ? 'Zoom out' : 'Zoom in');
+    zoom.textContent = enlarged ? '−' : '＋';
+    frame.scrollTo(0, 0);
+  }
+  function previewError(event) {
+    if (!viewer.open || event.target.hidden) return;
+    event.target.hidden = true;
+    failed.hidden = false;
+    zoom.disabled = true;
+  }
+  image.addEventListener('error', previewError);
+  video.addEventListener('error', previewError);
+  for (const link of document.querySelectorAll('a[data-preview]')) {
+    link.addEventListener('click', event => {
+      if (!viewer.showModal || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      source = link;
+      original.href = link.href;
+      const isVideo = link.dataset.preview === 'video';
+      zoom.hidden = isVideo;
+      video.hidden = !isVideo;
+      image.hidden = isVideo;
+      failed.hidden = true;
+      total = Number(link.dataset.pages) || 1;
+      pages.hidden = total === 1;
+      const paper = link.closest('.paper-row').querySelector('.paper-title').textContent;
+      const kind = link.classList.contains('zoom-figure') ? 'Figure' : link.textContent.trim();
+      viewer.setAttribute('aria-label', kind + ' – ' + paper);
+      viewer.showModal();
+      setZoom(false);
+      if (isVideo) {
+        video.setAttribute('aria-label', paper);
+        video.src = link.href;
+        // If the browser blocks automatic playback, the native play button remains available.
+        video.play().catch(() => {});
+      } else {
+        showPage(1);
+      }
+    });
+  }
+  zoom.addEventListener('click', () => setZoom(!frame.classList.contains('enlarged')));
+  image.addEventListener('click', event => {
+    const enlarged = !frame.classList.contains('enlarged');
+    const x = event.offsetX / image.clientWidth, y = event.offsetY / image.clientHeight;
+    setZoom(enlarged);
+    if (enlarged) frame.scrollTo(x * image.clientWidth - frame.clientWidth / 2, y * image.clientHeight - frame.clientHeight / 2);
+  });
+  pages.addEventListener('click', event => {
+    if (event.target.dataset.step) showPage(page + Number(event.target.dataset.step));
+  });
+  viewer.addEventListener('keydown', event => {
+    if (total === 1 || !['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
+    event.preventDefault();
+    showPage(page + (event.key === 'ArrowLeft' ? -1 : 1));
+  });
+  viewer.querySelector('.preview-close').addEventListener('click', () => viewer.close());
+  viewer.addEventListener('click', event => {
+    if (event.target === viewer || event.target === frame) viewer.close();
+  });
+  viewer.addEventListener('close', () => {
+    image.removeAttribute('src');
+    if (video.hasAttribute('src')) {
+      video.pause();
+      video.removeAttribute('src');
+      video.load();
+    }
+  });
+
+  // If the rail is taller than the screen, let it scroll with the document until the map is visible.
+  const sidebar = document.querySelector('.author-sidebar');
+  new ResizeObserver(() => {
+    sidebar.style.setProperty('--rail-height', sidebar.offsetHeight + 'px');
+  }).observe(sidebar);
+
+  document.addEventListener('pointermove', event => {
+    if (event.pointerType !== 'mouse' || reduced.matches) return;
+    const surface = event.target.closest('.glass-nav, .theme-toggle, .year-filter, .academic-row');
+    if (!surface) return;
+    const bounds = surface.getBoundingClientRect();
+    surface.style.setProperty('--light', event.clientX - bounds.left + 'px');
+    surface.style.setProperty('--light-y', event.clientY - bounds.top + 'px');
+  }, { passive: true });
+})();

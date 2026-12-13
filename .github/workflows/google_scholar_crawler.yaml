@@ -1,29 +1,62 @@
-name: Get Citation Data
+name: Update profile metrics
 
-on: 
- page_build: 
- schedule:
-  - cron:  '0 8 * * *'
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/google_scholar_crawler.yaml
+      - google_scholar_crawler/update-metrics.ps1
+      - _config.yml
+  schedule:
+    - cron: '17 6 * * 0,2-6'
+    - cron: '43 6 * * 1'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: profile-metrics
+  cancel-in-progress: false
 
 jobs:
-  build:
+  update:
     runs-on: ubuntu-latest
+    timeout-minutes: 6
     steps:
-    - uses: actions/checkout@v2
-    - name: Install Reqs
-      run: |
-        sudo apt-get install python3-setuptools
-    - name: Run
-      run: |
-        cd ./google_scholar_crawler
-        pip3 install -r requirements.txt
-        python3 main.py
-        cd ./results
-        git init
-        git config --local user.name "${GITHUB_ACTOR}"
-        export remote_repo="https://${GITHUB_ACTOR}:${{ secrets.GITHUB_TOKEN }}@github.com/${GITHUB_REPOSITORY}.git"
-        git add *.json
-        git commit -m "Updated Citation Data"
-        git push "${remote_repo}" HEAD:google-scholar-stats --force
-      env: 
-        GOOGLE_SCHOLAR_ID: ${{ secrets.GOOGLE_SCHOLAR_ID }}
+      - uses: actions/checkout@v6
+        with:
+          sparse-checkout: |
+            _data
+            google_scholar_crawler
+      - name: Start from the latest published counts
+        run: |
+          cp _data/profile_metrics.json "$RUNNER_TEMP/profile_metrics.json"
+          if git ls-remote --exit-code --heads origin google-scholar-stats; then
+            git fetch --depth=1 origin refs/heads/google-scholar-stats
+            if git cat-file -e FETCH_HEAD:profile_metrics.json 2>/dev/null; then
+              git show FETCH_HEAD:profile_metrics.json > "$RUNNER_TEMP/profile_metrics.json"
+            fi
+            echo 'HAS_STATS_BRANCH=true' >> "$GITHUB_ENV"
+          fi
+      - name: Refresh public repository stars daily and citations on Mondays
+        shell: pwsh
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          STARS_ONLY: ${{ github.event.schedule == '17 6 * * 0,2-6' }}
+        run: |
+          ./google_scholar_crawler/update-metrics.ps1 -OutputFile "$env:RUNNER_TEMP/profile_metrics.json" -StarsOnly:($env:STARS_ONLY -eq 'true')
+      - name: Publish only the metrics on the data branch
+        run: |
+          if [[ "$HAS_STATS_BRANCH" == true ]]; then
+            git switch -c google-scholar-stats FETCH_HEAD
+          else
+            git switch --orphan google-scholar-stats
+          fi
+          cp "$RUNNER_TEMP/profile_metrics.json" profile_metrics.json
+          git add -- profile_metrics.json
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "Refresh profile metrics"
+          git push origin HEAD:refs/heads/google-scholar-stats

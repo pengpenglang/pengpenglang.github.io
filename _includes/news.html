@@ -1,0 +1,32 @@
+<section class="page-section" id="news" aria-labelledby="news-heading">
+  <div class="news-heading">
+    <h2 id="news-heading">
+      <span class="section-emoji" aria-hidden="true">{{ item.emoji | escape }}</span>
+      <span id="-news">News</span>
+    </h2>
+    <button type="button" id="all-news" aria-haspopup="dialog" aria-controls="news-archive" hidden>All news</button>
+  </div>
+  <ul class="academic-list">
+    {% for item in site.data.news %}
+      <li class="academic-row news-entry">
+        <time class="academic-date" datetime="{{ item.month }}">{{ item.month | replace: '-', '.' }}</time>
+        <div class="news-text">
+          {% if item.emoji %}<span aria-hidden="true">{{ item.emoji | escape }}</span>{% endif %}
+          {% capture venue %}<span class="news-venue">{% if item.flag %}<span class="news-flag">{{ item.flag | escape }}</span> {% endif %}<em>{{ item.venue | escape }}</em></span>{% endcapture %}
+          {{ item.text | markdownify | replace: '@venue@', venue }}
+        </div>
+      </li>
+    {% endfor %}
+  </ul>
+  <dialog id="news-archive" aria-labelledby="news-archive-title">
+    <div class="archive-panel">
+      <header>
+        <h3 id="news-archive-title">All news</h3>
+        <form method="dialog">
+          <button type="submit" aria-label="Close all news" autofocus>×</button>
+        </form>
+      </header>
+      <ul class="archive-list" tabindex="0" aria-label="News archive"></ul>
+    </div>
+  </dialog>
+</section>

@@ -1,0 +1,17 @@
+<section class="page-section" id="miscellaneous" aria-labelledby="miscellaneous-heading">
+  <h2 id="miscellaneous-heading">
+    <span class="section-emoji" aria-hidden="true">{{ item.emoji | escape }}</span>
+    <span id="-miscellaneous">Miscellaneous</span>
+  </h2>
+  <div class="misc-columns">
+    <blockquote class="personal-creed">“{{ site.data.miscellaneous.creed | escape }}”&nbsp;<span aria-hidden="true">~</span></blockquote>
+    <p class="personal-interests">
+      {{ site.data.miscellaneous.interests | escape }}
+      <span class="activity-icons">
+        {% for activity in site.data.miscellaneous.activities %}
+          <span role="img" aria-label="{{ activity.name | escape }}" title="{{ activity.name | escape }}">{{ activity.icon }}</span>
+        {% endfor %}
+      </span>
+    </p>
+  </div>
+</section>

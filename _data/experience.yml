@@ -1,0 +1,23 @@
+- role: Teaching Assistant
+  organization: BNU
+  school: bnu
+  start: "2023-09"
+  end: "2024-06"
+  courses:
+    - Introduction to Computer Systems, Fall 2023
+    - Introduction to Data Science, Spring 2024
+
+- role: Teaching Assistant
+  organization: CUGB
+  school: cugb
+  start: "2021-09"
+  end: "2022-02"
+  courses:
+    - Algorithm Analysis and Design, Fall 2021
+
+- role: Captain
+  organization: CUGB-ACM
+  school: cugb
+  url: https://sai.cugb.edu.cn/c/2018-11-01/656924.shtml
+  start: "2020-09"
+  end: "2022-09"

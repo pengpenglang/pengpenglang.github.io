@@ -7,6 +7,8 @@
 
 # Site Settings
 title: "pengpenglang"
+url: "https://pengpenglang.github.io"
+baseurl: ""
 description: "First-year Ph.D. Student"
 repository: "pengpenglang/pengpenglang.github.io"
 google_scholar_stats_use_cdn: true
@@ -59,7 +61,7 @@ author:
   youtube:
   wikipedia:
 
-    # Reading Files
+# Reading Files
 include:
 - .htaccess
 - _pages
@@ -89,6 +91,8 @@ exclude:
 - log
 - node_modules
 - package.json
+- run_server.ps1
+- run_server.sh
 - tmp
 - vendor
 keep_files:

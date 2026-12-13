@@ -1,0 +1,36 @@
+- university: Zhejiang University
+  url: https://www.zju.edu.cn/
+  id: zju
+  logo: zju.svg
+  degree: Ph.D. in Computer Science and Technology
+  start: "2026-09"
+  lab: CAD&CG
+  lab_url: http://www.cad.zju.edu.cn/
+  supervisor: Prof. Yusheng Liu
+  supervisor_url: https://person.zju.edu.cn/0003172
+
+- university: Beijing Normal University
+  url: https://www.bnu.edu.cn/
+  id: bnu
+  logo: bnu.svg
+  degree: M.Eng. in Computer Science and Technology
+  start: "2023-09"
+  end: "2026-06"
+  gpa: 3.60/4.0
+  lab: BNU-IVC
+  lab_url: https://github.com/BNU-IVC
+  supervisor: Prof. Yongzhen Huang
+  supervisor_url: https://ai.bnu.edu.cn/xygk/szdw/zgj/bfed57e2f8fc4de2a6b370063517f801.htm
+  co_advisor: Prof. Saihui Hou
+  co_advisor_url: https://ai.bnu.edu.cn/xygk/szdw/fgj/170e0faaf01d4a0e8c50a6c889c786c3.htm
+
+- university: China University of Geosciences (Beijing)
+  url: https://www.cugb.edu.cn/
+  id: cugb
+  logo: cugb.svg
+  degree: B.Eng. in Computer Science and Technology
+  start: "2019-09"
+  end: "2023-06"
+  gpa: 4.69/5.0
+  supervisor: Prof. Yuqing Zhang
+  supervisor_url: https://www.cupk.edu.cn/gxy/c/2024-09-24/524112.shtml

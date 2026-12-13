@@ -1,23 +1,10 @@
-# main links links
+# This list controls both the navigation and the order of the home page sections.
+# Each fragment identifies the matching _includes/<fragment>.html file.
 main:
-
-- title: "Educations"
-  url: "/#-educations"
-
-- title: "News"
-  url: "/#-news"
-
-- title: "Publications"
-  url: "/#-publications"
-
-- title: "Awards"
-  url: "/#-awards"
-
-- title: "Experience"
-  url: "/#-experience"
-
-- title: "Miscellaneous"
-  url: "/#-miscellaneous"
-
-- title: "Friends"
-  url: "/#-friends"
+  - { title: News, url: "/#news", emoji: "🔥" }
+  - { title: Publications, url: "/#publications", emoji: "📝" }
+  - { title: Education, url: "/#education", emoji: "🎓" }
+  - { title: Service, url: "/#reviewing", emoji: "📝" }
+  - { title: Awards, url: "/#awards", emoji: "🏆" }
+  - { title: Friends, url: "/#friends", emoji: "🤝" }
+  - { title: Misc., url: "/#miscellaneous", emoji: "🎨" }

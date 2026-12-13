@@ -1,0 +1,23 @@
+<section class="page-section" id="reviewing" aria-labelledby="reviewing-heading">
+  <h2 id="reviewing-heading">
+    <span class="section-emoji" aria-hidden="true">{{ item.emoji | escape }}</span>
+    Service
+  </h2>
+  <dl class="academic-list review-grid">
+    {% for group in site.data.reviewing %}
+      <div class="academic-row service-row">
+        <dt>
+          <svg aria-hidden="true" viewBox="0 0 24 24">
+            {% if group.role == "Journal Reviewer" %}
+              <path d="M12 6C9 4 6 3.5 2 4v15c4-.5 7 0 10 2 3-2 6-2.5 10-2V4c-4-.5-7 0-10 2Zm0 0v15M5 8l4 1m-4 3 4 1"/>
+            {% else %}
+              <circle cx="12" cy="5" r="3"/><path d="M6 13a6 5 0 0 1 12 0M3 13h18v3H3zM6 16l1 6h10l1-6M19 13V8l2-2"/>
+            {% endif %}
+          </svg>
+          {{ group.role | escape }}
+        </dt>
+        <dd>{{ group.venues | join: ' · ' | escape }}</dd>
+      </div>
+    {% endfor %}
+  </dl>
+</section>

@@ -1,0 +1,52 @@
+<section class="page-section" id="publications" aria-labelledby="publications-heading">
+  <div class="publications-heading">
+    <h2 id="publications-heading">
+      <span class="section-emoji" aria-hidden="true">{{ item.emoji | escape }}</span>
+      <span id="-publications">Publications</span>
+    </h2>
+    {% assign years = site.data.publications | map: 'year' | uniq | sort | reverse %}
+    {% if years.size > 1 %}
+      <div class="year-filter" role="group" aria-label="Filter publications by year" hidden>
+        <button type="button" data-year="" aria-pressed="true">All</button>
+        {% for year in years %}
+          <button type="button" data-year="{{ year }}" aria-pressed="false">{{ year }}</button>
+        {% endfor %}
+      </div>
+    {% endif %}
+  </div>
+  <ol class="academic-list">
+    {% for paper in site.data.publications %}
+      {% assign figure = paper.image | prepend: '/assets/images/' | relative_url %}
+      <li class="academic-row paper-row" data-year="{{ paper.year }}">
+        <div class="paper-art">
+          <span class="venue-badge">{{ paper.venue | escape }}</span>
+          <a class="zoom-figure" data-preview="image" href="{{ figure }}" target="_blank" rel="noopener noreferrer" aria-label="Enlarge figure for {{ paper.title | escape }}">
+            <img src="{{ figure }}" alt="{{ paper.title | escape }}" loading="lazy">
+          </a>
+        </div>
+        <div class="paper-details">
+          <h3><a class="paper-title" href="{{ paper.links.first.url | escape }}" target="_blank" rel="noopener noreferrer">{{ paper.title | escape }}</a></h3>
+          <p class="publication-authors">
+            {% for author in paper.authors %}
+              <span class="author">{% if author == site.author.name %}<strong>{{ author | escape }}</strong>{% else %}{{ author | escape }}{% endif %}{% if author == paper.dagger %}<sup>†</sup>{% endif %}</span>{% unless forloop.last %},{% endunless %}
+            {% endfor %}
+          </p>
+          <ul class="paper-resources" aria-label="Resources for {{ paper.title | escape }}">
+            {% for link in paper.links %}
+              {% assign extension = link.url | split: '?' | first | split: '#' | first | split: '.' | last | downcase %}
+              <li>
+                <a href="{{ link.url | relative_url | escape }}" target="_blank" rel="noopener noreferrer"
+                   {% if link.preview %}data-preview="comic" data-prefix="{{ link.preview | relative_url | escape }}" data-pages="{{ link.pages }}"
+                   {% elsif extension == "mp4" or extension == "webm" %}data-preview="video"
+                   {% elsif extension == "jpg" or extension == "png" or extension == "webp" %}data-preview="image"{% endif %}>
+                  {% include resource-icon.html label=link.label %}{{ link.label | escape }}
+                </a>
+              </li>
+            {% endfor %}
+          </ul>
+          <p class="paper-summary">{{ paper.summary | escape }}</p>
+        </div>
+      </li>
+    {% endfor %}
+  </ol>
+</section>

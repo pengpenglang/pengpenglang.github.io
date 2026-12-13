@@ -1,0 +1,21 @@
+{% assign scholar_id = author.googlescholar | split: 'user=' | last | split: '&' | first %}
+{% assign citations = site.data.profile_metrics.citations %}
+{% assign stars = site.data.profile_metrics.stars %}
+<div class="profile-metrics"
+     {% if jekyll.environment == 'production' %}
+       data-repository="{{ site.repository | escape }}"
+       data-cdn="{{ site.google_scholar_stats_use_cdn }}"
+     {% endif %}>
+  <a class="metric-badge" data-metric="citations" data-account="{{ scholar_id | escape }}"
+     href="{{ author.googlescholar | escape }}" target="_blank" rel="noopener noreferrer"
+     title="Google Scholar · Total citations">
+    <span><i class="ai ai-google-scholar" aria-hidden="true"></i>citations</span>
+    <span class="metric-count" data-checked="{{ citations.checked }}">{% if citations.account == scholar_id %}{{ citations.value }}{% else %}–{% endif %}</span>
+  </a>
+  <a class="metric-badge" data-metric="stars" data-account="{{ author.github | escape }}"
+     href="https://github.com/{{ author.github | escape }}" target="_blank" rel="noopener noreferrer"
+     title="GitHub · Stars on personal and public organization repositories, excluding forks">
+    <span><i class="brand-icon" aria-hidden="true">&#xf09b;</i>stars</span>
+    <span class="metric-count" data-checked="{{ stars.checked }}">{% if stars.account == author.github %}{{ stars.value }}{% else %}–{% endif %}</span>
+  </a>
+</div>

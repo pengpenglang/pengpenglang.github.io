@@ -1,0 +1,9 @@
+creed: On the ship of life, be a happy pirate.
+interests: Love to learn any interesting thing.
+activities:
+  - { name: Swimming, icon: "🏊️" }
+  - { name: Badminton, icon: "🏸" }
+  - { name: Guitar, icon: "🎸" }
+  - { name: Piano, icon: "🎹" }
+  - { name: Art, icon: "🎨" }
+  - { name: Gaming, icon: "🎮" }

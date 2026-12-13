@@ -1,0 +1,20 @@
+- competition: ACM ICPC Asia Regional Contest
+  url: https://icpc.global
+  emoji: "🥉"
+  distinction: Bronze Medal
+  years: "2022 & 2023"
+- competition: China Group Programming Ladder Tournament
+  url: https://gplt.patest.cn
+  emoji: "🏆"
+  distinction: Champion
+  years: "2022"
+- competition: American COMAP MCM/ICM Contest
+  url: https://www.comap.com/contests/mcm-icm
+  emoji: "🏅"
+  distinction: Finalist
+  years: "2022"
+- competition: China Collegiate Mathematical Modeling Contest
+  url: https://en.mcm.edu.cn
+  emoji: "🥈"
+  distinction: Second Prize
+  years: "2021"

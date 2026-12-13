@@ -1,0 +1,33 @@
+<dialog id="intro-story" lang="en" aria-label="Meet {{ site.author.name | escape }}"
+        data-zh="认识{{ site.data.intro.first.title.zh | escape }}" data-en-label="Meet {{ site.author.name | escape }}">
+  <div class="intro-sky" aria-hidden="true"><canvas id="intro-flock"></canvas></div>
+  <header>
+    <div class="intro-track" aria-hidden="true"></div>
+    <div class="intro-lang" role="group" aria-label="Language">
+      <button type="button" data-lang="zh-CN" lang="zh-CN" aria-label="中文">中</button>
+      <button type="button" data-lang="en" lang="en" aria-label="English">EN</button>
+    </div>
+    <button type="button" data-action="close" autofocus><b>Skip</b> <span aria-hidden="true">×</span></button>
+  </header>
+  <div class="intro-scenes" aria-live="polite" aria-atomic="true">
+    {% for scene in site.data.intro %}
+      <section data-effect="{{ scene.effect }}" data-seconds="{{ scene.seconds }}" data-backdrop="{{ scene.backdrop }}"
+               data-image="{{ scene.backdrop | prepend: '/assets/images/intro-' | append: '.webp' | relative_url }}" hidden>
+        {% if scene.portrait %}<img src="{{ site.author.avatar | relative_url }}" alt="" width="92" height="92">{% endif %}
+        <h2 data-en="{{ scene.title.en | escape }}">{{ scene.title.zh | escape }}</h2>
+        <p data-en="{{ scene.text.en | escape }}">{{ scene.text.zh | escape }}</p>
+        {% if scene.contact %}
+          <a class="intro-contact" href="mailto:{{ site.author.email | escape }}"><span data-en="Send an email">邮件联系</span> ↗</a>
+        {% endif %}
+      </section>
+    {% endfor %}
+  </div>
+  <div class="intro-bottom">
+    <div class="intro-algorithm"><a target="_blank" rel="noopener noreferrer"></a></div>
+    <div class="intro-controls">
+      <button type="button" data-action="prev" aria-label="Previous slide">←</button>
+      <button type="button" data-action="pause">Pause</button>
+      <button type="button" data-action="next" aria-label="Next slide">→</button>
+    </div>
+  </div>
+</dialog>
