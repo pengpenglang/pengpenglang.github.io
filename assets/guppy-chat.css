@@ -1,4 +1,4 @@
-/* Guppy shares the page theme and loads its inference engine on first open. */
+/* The octopus loads GuppyLM on the first message. */
 .guppy-chat {
   --inset: clamp(14px, 2.4vw, 32px);
   --bottom: max(var(--inset), env(safe-area-inset-bottom));
@@ -55,6 +55,10 @@
   border-radius: 52% 43% 0 0;
   background: var(--strong-tint);
   transform: rotate(-9deg);
+  animation: tank-water 6s ease-in-out infinite alternate;
+}
+@keyframes tank-water {
+  to { transform: translateY(-5%) rotate(7deg); }
 }
 
 .guppy-chat__tank-creature {
@@ -237,6 +241,6 @@
   to { transform: none; opacity: 1; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .guppy-chat__panel, .guppy-chat__tank-creature { animation: none; }
+  .guppy-chat__panel, .guppy-chat__tank-creature, .guppy-chat__tank-water { animation: none; }
   .guppy-chat__tooltip { transition: none; }
 }

@@ -544,7 +544,7 @@ html:has(dialog[open]) { overflow: hidden; }
   .theme-toggle { right: 52px; }
   :root { --outer-gap: 52px; }
 }
-/* When Guppy moves up, give the two controls opposite ends of the text column. */
+/* When the chat button moves up, give the two controls opposite ends of the text column. */
 @media (min-width: 951px) and (max-width: 1149px) {
   .theme-toggle { left: calc(var(--rail) + var(--column-gap)); right: auto; }
   .glass-nav a { padding-inline: clamp(6px, 5vw - 41px, 12px); }

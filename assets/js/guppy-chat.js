@@ -65,9 +65,9 @@
   function ask(text) {
     let timeout;
     return new Promise((resolve, reject) => {
-      timeout = setTimeout(() => reject(new Error("Guppy request timed out")), 120000);
+      timeout = setTimeout(() => reject(new Error("Chat request timed out")), 120000);
       if (!worker) {
-        statusEl.textContent = "Loading Guppy in your browser…";
+        statusEl.textContent = "Loading the chat model in your browser…";
         worker = new Worker(workerURL, { type: "module" });
       }
       worker.onmessage = ({ data }) => {
@@ -95,7 +95,7 @@
     try {
       const reply = await ask(text);
       typing.remove();
-      addMessage("fish", reply);
+      addMessage("octopus", reply);
     } catch (error) {
       console.error(error);
       releaseWorker();
@@ -103,7 +103,7 @@
       message.remove();
       inputEl.value = text;
       samplesEl.hidden = Boolean(logEl.childElementCount);
-      statusEl.textContent = "Guppy couldn’t reply. Send your message again to retry.";
+      statusEl.textContent = "The octopus couldn’t reply. Send your message again to retry.";
     } finally {
       isGenerating = false;
       inputEl.disabled = sendBtn.disabled = false;
