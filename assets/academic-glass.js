@@ -14,6 +14,10 @@
   let active;
   let queued = false;
 
+  function modifiedClick(event) {
+    return event.ctrlKey || event.metaKey || event.shiftKey || event.altKey;
+  }
+
   function updateThemeLabel() {
     const dark = root.dataset.theme === 'dark';
     theme.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
@@ -24,6 +28,34 @@
     root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
     updateThemeLabel();
     try { localStorage.setItem('pengpenglang-theme', root.dataset.theme); } catch (_) {}
+  });
+
+  const backToTop = document.querySelector('.back-to-top');
+  const submarine = backToTop.querySelector('.top-sub');
+  backToTop.addEventListener('click', event => {
+    if (reduced.matches || modifiedClick(event) || backToTop.classList.contains('is-rising')) return;
+
+    // Keep the submarine in the viewport while the native anchor scrolls the footer away.
+    const { left, top, width, height } = submarine.getBoundingClientRect();
+    const sub = submarine.cloneNode(false);
+    sub.classList.add('is-rising');
+    sub.style.left = left + width / 2 + 'px';
+    sub.style.top = top + height / 2 + 'px';
+    document.body.append(sub);
+    backToTop.classList.add('is-rising');
+    // Keep the ascent continuous while the hull gently changes direction.
+    const rise = sub.animate([
+      { translate: '-50% -50%', transform: 'translateX(0) rotate(-10deg)', opacity: 1, easing: 'ease-in-out' },
+      { transform: 'translateX(17px) rotate(-16deg) scale(1.1)', offset: .22, easing: 'ease-in-out' },
+      { opacity: 1, offset: .34, easing: 'ease-in-out' },
+      { transform: 'translateX(-16px) rotate(4deg)', offset: .54, easing: 'ease-in-out' },
+      { transform: 'translateX(10px) rotate(-10deg) scale(.88)', offset: .86, easing: 'ease-out' },
+      { translate: '-50% calc(-50% - 48dvh)', transform: 'translateX(6px) rotate(-6deg) scale(.8)', opacity: 0 }
+    ], { duration: 700, fill: 'forwards' });
+    rise.onfinish = rise.oncancel = () => {
+      sub.remove();
+      backToTop.classList.remove('is-rising');
+    };
   });
 
   function setMenu(open) {
@@ -327,7 +359,7 @@
   video.addEventListener('error', previewError);
   for (const link of document.querySelectorAll('a[data-preview]')) {
     link.addEventListener('click', event => {
-      if (!viewer.showModal || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      if (!viewer.showModal || modifiedClick(event)) return;
       event.preventDefault();
       source = link;
       original.href = link.href;

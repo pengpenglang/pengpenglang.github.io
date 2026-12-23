@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-5 74 508 376" fill="none">
+  <!-- Adapted from https://www.svgrepo.com/svg/153456/submarine (CC0).
+       Larger portholes and a rounder hull for the small footer control. -->
+  <defs>
+    <linearGradient id="hull" x1="0" x2="0" y1="0" y2="1">
+      <stop stop-color="#fff29b"/>
+      <stop offset=".22" stop-color="#ffdc46"/>
+      <stop offset=".72" stop-color="#ffaf15"/>
+      <stop offset="1" stop-color="#f47b20"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="0" x2="0" y1="0" y2="1">
+      <stop stop-color="#50e5ff"/>
+      <stop offset="1" stop-color="#1373da"/>
+    </linearGradient>
+    <g id="port">
+      <circle r="38" fill="#285696" stroke="#fff2af" stroke-width="8"/>
+      <circle r="26" fill="url(#glass)"/>
+      <circle cx="-8" cy="-9" r="8" fill="white"/>
+    </g>
+  </defs>
+  <path fill="#537dd1" d="M252,275.156c-12,0-22.4-10.4-22.4-22.4v-129.6c0-12,10.4-22.4,22.4-22.4h49.6v27.2H256v124.8 c0-2.4-2.4-4.8-4.8-4.8v27.2H252z"/>
+  <path fill="#34548d" d="M252,127.956c-12,0-22.4,10.4-22.4,22.4v102.4c0,12,10.4,22.4,22.4,22.4v-27.2 c2.4,0,4.8,2.4,4.8,4.8v-97.6v-27.2H252z"/>
+  <rect x="286" y="87" width="27" height="55" rx="10" fill="#ff673b"/>
+  <path fill="#ef8e11" d="M320.8,235.156c0,3.2-2.4,5.6-5.6,5.6h-132c-3.2,0-5.6-2.4-5.6-5.6l12-49.6c0-3.2,2.4-5.6,5.6-5.6 h101.6c3.2,0,5.6,2.4,5.6,5.6L320.8,235.156z"/>
+  <path fill="#ffce12" d="M357.6,283.956c0,4.8-4,8.8-8.8,8.8h-200c-4.8,0-8.8-4-8.8-8.8l17.6-75.2c0-4.8,4-8.8,8.8-8.8h155.2 c4.8,0,8.8,4,8.8,8.8L357.6,283.956z"/>
+  <path fill="#ff8e24" d="M70.4,285.556c0,20-38.4,36.8-49.6,36.8S0,305.556,0,285.556s2.4-43.2,13.6-43.2 C25.6,242.356,70.4,265.556,70.4,285.556z"/>
+  <path fill="#ff641c" d="M54.4,285.556c0,20-21.6,36.8-33.6,36.8S0,305.556,0,285.556s2.4-43.2,13.6-43.2 C25.6,242.356,54.4,265.556,54.4,285.556z"/>
+  <g transform="translate(0 -130) scale(1 1.42)">
+    <path fill="url(#hull)" d="M496,315.156c0,37.6-39.2,84.8-176,84.8c-136,0-318.4-47.2-318.4-84.8s110.4-68,247.2-68 C385.6,247.156,496,277.556,496,315.156z"/>
+    <path fill="#ff910e" d="M496,315.156c0,37.6-39.2,84.8-176,84.8c-136,0-318.4-47.2-318.4-84.8"/>
+  </g>
+  <use href="#port" x="149" y="318"/>
+  <use href="#port" x="260" y="318"/>
+  <use href="#port" x="371" y="318"/>
+</svg>
