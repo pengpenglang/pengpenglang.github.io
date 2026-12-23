@@ -21,13 +21,14 @@ Open [the local preview](http://127.0.0.1:4000/). LiveReload uses port 35729. Re
 | --- | --- |
 | Profile, introduction and sidebar | [Author settings](../_config.yml), [About](../_pages/about.md), [profile template](../_includes/home-profile.html) and [visitor maps](../_includes/visitor-maps.html) |
 | Section order and icons | [Navigation](../_data/navigation.yml) controls the menu and the [home layout](../_layouts/home.html). Each URL fragment matches a template in [`_includes/`](../_includes/). |
-| News | [News entries](../_data/news.yml) use `YYYY-MM` for the month. The homepage displays the five most recent entries. Use `@venue@` to place the flag and venue in the text. |
+| News | [News entries](../_data/news.yml) use `YYYY-MM` for the month. News shows five entries per page, newest first. The last page number updates automatically. All News opens the full list in a dialog that grows to fit the viewport. Use `@venue@` to place the flag and venue in the text. |
+| Venue websites | [Conference links](../_data/conferences.yml) and [journal links](../_data/journals.yml) are keyed by venue name and shared by News, Publications and Service. Keep labels such as `Oral` in the paper’s `presentation` field. Venues without a URL stay as plain text. |
 | Publications | [Papers and resources](../_data/publications.yml) drive the year filter. The first link is also the title link. Comic previews use a `preview` prefix and a `pages` count, starting with `-1.jpg`. |
 | Education and service | Match `school` in [experience](../_data/experience.yml) to an `id` in [education](../_data/education.yml). Edit [reviewing](../_data/reviewing.yml) and [awards](../_data/awards.yml) separately. |
 | Friends and interests | [Friends](../_data/friends.yml) and [miscellaneous](../_data/miscellaneous.yml) |
 | Styling and animation | [Theme and image shading](../assets/academic-glass.css), [section styles](../assets/sections.css) and [the roaming octopus](../assets/ascii-ocean.js) |
 
-The [Guppy chat panel](../assets/js/guppy-chat.js) starts its [worker](../assets/js/guppy-worker.js) on the first message. The worker loads the [local model and runtime](../assets/guppy/) and shuts down after two idle minutes with the panel closed.
+The [octopus chat panel](../assets/js/guppy-chat.js) starts its [worker](../assets/js/guppy-worker.js) on the first message. The worker loads the [local model and runtime](../assets/guppy/) and shuts down after two idle minutes with the panel closed.
 
 ## Refresh profile metrics
 
