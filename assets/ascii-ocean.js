@@ -60,6 +60,30 @@
     [9, 34, 16, 52, -9, 86, 23, 82]
   ];
 
+  // The curves, letters and phase offsets only change when the pet is resized.
+  function armPoints(step, size) {
+    const points = [];
+    for (const direction of [-1, 1]) {
+      arms.forEach(([x0,y0,x1,y1,x2,y2,x3,y3], arm) => {
+        const count = Math.round((arm < 2 ? 88 : 69) / step);
+        for (let i = 0; i <= count; i++) {
+          const t = i / count, s = 1 - t;
+          const x = s ** 3 * x0 + 3 * s * s * t * x1 + 3 * s * t * t * x2 + t ** 3 * x3;
+          const y = s ** 3 * y0 + 3 * s * s * t * y1 + 3 * s * t * t * y2 + t ** 3 * y3;
+          points.push({
+            x: direction * x, y, dx: direction * 6 * t, dy: 9 * t,
+            phase: arm * 1.14 + direction * .6 - 3 * t,
+            lift: arm === 0 ? 35 * t * t : 0,
+            glyph: i === count ? 'o' : i % 2 ? '1' : '0',
+            alpha: .8 - .22 * t, offset: -direction * 6,
+            sucker: t < .7 && size > 125 ? .39 - .23 * t : 0
+          });
+        }
+      });
+    }
+    return points;
+  }
+
   function draw(pet) {
     const { pen: p, size, canvas, step } = pet;
     const beat = time * 1.35;
@@ -74,24 +98,16 @@
     p.textBaseline = 'middle';
     p.fillStyle = pet.ink;
     p.font = 'bold ' + step * 1.65 + 'px monospace';
-    for (const direction of [-1, 1]) {
-      arms.forEach(([x0,y0,x1,y1,x2,y2,x3,y3], arm) => {
-        const count = Math.round((arm < 2 ? 88 : 69) / step);
-        for (let i = 0; i <= count; i++) {
-          const t = i / count, s = 1 - t;
-          const wave = beat + arm * 1.14 + direction * .6 - 3 * t;
-          const x = s ** 3 * x0 + 3 * s * s * t * x1 + 3 * s * t * t * x2 + t ** 3 * x3;
-          const y = s ** 3 * y0 + 3 * s * s * t * y1 + 3 * s * t * t * y2 + t ** 3 * y3;
-          const dx = direction * (x + 6 * t * Math.cos(wave));
-          const dy = y + 9 * t * Math.sin(wave) - (happy && arm === 0 ? 35 * t * t : 0);
-          p.globalAlpha = .8 - .22 * t;
-          p.fillText(i === count ? 'o' : i % 2 ? '1' : '0', dx, dy);
-          if (t < .7 && size > 125) {
-            p.globalAlpha = .39 - .23 * t;
-            p.fillText('°', dx - direction * 6, dy + 4);
-          }
-        }
-      });
+    for (const point of pet.points) {
+      const wave = beat + point.phase;
+      const x = point.x + point.dx * Math.cos(wave);
+      const y = point.y + point.dy * Math.sin(wave) - (happy ? point.lift : 0);
+      p.globalAlpha = point.alpha;
+      p.fillText(point.glyph, x, y);
+      if (point.sucker) {
+        p.globalAlpha = point.sucker;
+        p.fillText('°', x + point.offset, y + 4);
+      }
     }
     p.globalAlpha = 1;
     p.drawImage(pet.shell, -120, -120, 240, 240);
@@ -224,6 +240,24 @@
     updateGrabCursor();
   }
 
+  function prepareArtwork(size, dark) {
+    const pixels = Math.ceil(size * Math.min(2, devicePixelRatio || 1));
+    const resized = size !== pet.size;
+    if (resized) {
+      pet.size = size;
+      pet.step = clamp(975 / size, 6.2, 13);
+      pet.points = armPoints(pet.step, size);
+      canvas.style.width = canvas.style.height = size + 'px';
+    }
+    if (!resized && pixels === canvas.width && pet.dark === dark) return;
+    if (pixels !== canvas.width || pixels !== canvas.height) canvas.width = canvas.height = pixels;
+    pet.minOpacity = dark ? .27 : .30;
+    pet.dark = dark;
+    pet.ink = dark ? '#80a7e7' : '#497ae6';
+    pet.rim = dark ? '#9ebdef' : '#285ecb';
+    pet.shell = makeShell(pet);
+  }
+
   function layout() {
     const width = water.clientWidth, height = water.clientHeight;
     if (!width || !height) return;
@@ -231,19 +265,11 @@
     if (pet.width === width && pet.height === height && pet.dark === dark && pet.dpr === devicePixelRatio) return;
     Object.assign(pet, { width, height, dpr: devicePixelRatio });
     const size = Math.min(clamp(width * .087, 98, 230), height * .34, width * .35);
+    prepareArtwork(size, dark);
     const r = size / 2;
-    pet.size = size;
     pet.left = pet.top = r;
     pet.right = width - r;
     pet.bottom = height - r;
-    canvas.width = canvas.height = Math.ceil(size * Math.min(2, devicePixelRatio || 1));
-    canvas.style.width = canvas.style.height = size + 'px';
-    pet.step = clamp(975 / size, 6.2, 13);
-    pet.minOpacity = dark ? .27 : .30;
-    pet.dark = dark;
-    pet.ink = dark ? '#80a7e7' : '#497ae6';
-    pet.rim = dark ? '#9ebdef' : '#285ecb';
-    pet.shell = makeShell(pet);
     place(pet.x ?? Math.max(r + 5, content.getBoundingClientRect().left / 2), pet.y ?? height * .38);
     destination();
     scheduleMeasure();
@@ -287,35 +313,35 @@
     updateGrabCursor();
     canvas.setPointerCapture(e.pointerId);
     e.preventDefault();
-    draw(pet);
   });
   canvas.addEventListener('pointermove', e => {
     if (e.pointerId !== pet.drag?.id) return;
+    // The frame loop paints the latest pointer position once per refresh.
     place(e.clientX - pet.drag.dx, e.clientY - pet.drag.dy);
-    draw(pet);
+    if (still.matches) draw(pet);
   });
   canvas.addEventListener('lostpointercapture', () => {
     pet.drag = null;
     clearMouse();
     destination();
-    draw(pet);
   });
+
+  function swim(dt) {
+    pet.elapsed += dt;
+    const u = Math.min(1, pet.elapsed / pet.duration);
+    const ease = (1 - Math.cos(Math.PI * u)) / 2;
+    const curl = Math.sin(tau * u) * Math.sin(Math.PI * u);
+    place(pet.fromX + (pet.toX - pet.fromX) * ease + 22 * curl,
+      pet.fromY + (pet.toY - pet.fromY) * ease - 18 * curl);
+    if (u === 1) destination();
+  }
 
   function tick(now) {
     frame = requestAnimationFrame(tick);
-    if (now - last < 1000 / 30) return;
-    const dt = Math.min(.08, (now - last) / 1000);
+    const dt = clamp((now - last) / 1000, 0, .08);
     last = now;
     time += dt;
-    if (!pet.drag && !pet.hover) {
-      pet.elapsed += dt;
-      const u = Math.min(1, pet.elapsed / pet.duration);
-      const ease = (1 - Math.cos(Math.PI * u)) / 2;
-      const curl = Math.sin(tau * u) * Math.sin(Math.PI * u);
-      place(pet.fromX + (pet.toX - pet.fromX) * ease + 22 * curl,
-        pet.fromY + (pet.toY - pet.fromY) * ease - 18 * curl);
-      if (u === 1) destination();
-    }
+    if (!pet.drag && !pet.hover) swim(dt);
     draw(pet);
   }
   function play() {
