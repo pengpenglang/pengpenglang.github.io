@@ -309,7 +309,11 @@
   color: #fff;
   border-radius: 3px 5px 5px 0;
   font: 600 12px/1.4 var(--site-font);
-  pointer-events: none;
+}
+a.venue-badge:is(:hover, :focus-visible) {
+  background: #174ec0;
+  color: #fff;
+  text-decoration: underline;
 }
 .venue-badge::after {
   content: "";

@@ -19,7 +19,7 @@
       {% assign figure = paper.image | prepend: '/assets/images/' %}
       <li class="academic-row paper-row" data-year="{{ paper.year }}">
         <div class="paper-art">
-          <span class="venue-badge">{{ paper.venue | escape }}</span>
+          {% include venue.html name=paper.venue presentation=paper.presentation badge=true %}
           <a class="zoom-figure" data-preview="image" href="{{ figure | relative_url }}" target="_blank" rel="noopener noreferrer" aria-label="Enlarge figure for {{ paper.title | escape }}">
             {% include site-image.html src=figure alt=paper.title sizes="(max-width: 440px) calc(100vw - 40px), 400px" %}
           </a>

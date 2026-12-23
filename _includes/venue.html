@@ -1,0 +1,9 @@
+{%- assign venue_url = site.data.conferences[include.name] | default: site.data.journals[include.name] -%}
+{%- capture venue_label -%}{{ include.name | escape }}{% if include.presentation %} {{ include.presentation | escape }}{% endif %}{%- endcapture -%}
+{%- if venue_url -%}
+  <a{% if include.badge %} class="venue-badge"{% endif %} href="{{ venue_url | escape }}" target="_blank" rel="noopener noreferrer">{{ venue_label }}</a>
+{%- elsif include.badge -%}
+  <span class="venue-badge">{{ venue_label }}</span>
+{%- else -%}
+  {{ venue_label }}
+{%- endif -%}

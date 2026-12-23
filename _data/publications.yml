@@ -53,7 +53,8 @@
     GaT achieves state-of-the-art performance on popular datasets without pretraining.
 
 - title: "Beyond Sparse Keypoints: Dense Pose Modeling for Robust Gait Recognition"
-  venue: ACM MM 2025 Oral
+  venue: ACM MM 2025
+  presentation: Oral
   year: 2025
   image: DPGait.png
   authors:

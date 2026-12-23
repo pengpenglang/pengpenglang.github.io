@@ -16,7 +16,11 @@
           </svg>
           {{ group.role | escape }}
         </dt>
-        <dd>{{ group.venues | join: ' · ' | escape }}</dd>
+        <dd>
+          {%- for name in group.venues -%}
+            {% include venue.html name=name %}{% unless forloop.last %} · {% endunless %}
+          {%- endfor -%}
+        </dd>
       </div>
     {% endfor %}
   </dl>

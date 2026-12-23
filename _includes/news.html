@@ -12,7 +12,11 @@
         <time class="academic-date" datetime="{{ item.month }}">{{ item.month | replace: '-', '.' }}</time>
         <div class="news-text">
           {% if item.emoji %}<span aria-hidden="true">{{ item.emoji | escape }}</span>{% endif %}
-          {% capture venue %}<span class="news-venue">{% if item.flag %}<span class="news-flag">{{ item.flag | escape }}</span> {% endif %}<em>{{ item.venue | escape }}</em></span>{% endcapture %}
+          {%- capture venue -%}
+            {%- if item.venue -%}
+              <span class="news-venue">{% if item.flag %}<span class="news-flag">{{ item.flag | escape }}</span> {% endif %}<em>{% include venue.html name=item.venue %}</em></span>
+            {%- endif -%}
+          {%- endcapture -%}
           {{ item.text | markdownify | replace: '@venue@', venue }}
         </div>
       </li>
