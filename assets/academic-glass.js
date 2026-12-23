@@ -152,16 +152,61 @@
   // Keep the full list accessible when JavaScript or native dialogs are unavailable.
   const newsArchive = document.getElementById('news-archive');
   if (newsArchive?.showModal) {
-    const news = document.querySelector('#news > .academic-list');
-    const allNews = document.getElementById('all-news');
+    const news = document.getElementById('news-list');
+    const controls = document.querySelector('.news-controls');
+    const pager = controls.querySelector('.news-pages');
     const archiveList = newsArchive.querySelector('.archive-list');
     const month = entry => entry.querySelector('time').dateTime;
     const entries = [...news.children].sort((a, b) => month(b).localeCompare(month(a)));
-    news.replaceChildren(...entries);
-    news.classList.add('news-preview');
-    allNews.hidden = false;
-    allNews.addEventListener('click', () => {
-      archiveList.replaceChildren(...entries.map(entry => entry.cloneNode(true)));
+    const pageSize = 5;
+    const pageCount = Math.ceil(entries.length / pageSize);
+
+    function showNewsPage(current) {
+      const start = (current - 1) * pageSize;
+      news.replaceChildren(...entries.slice(start, start + pageSize));
+      if (pageCount < 2) return;
+
+      // Keep the first, last and neighboring pages within reach.
+      const pages = [];
+      for (let n = 1; n <= pageCount; n++) {
+        if (pageCount <= 5 || n === 1 || n === pageCount || Math.abs(n - current) <= 1) {
+          pages.push(n);
+        }
+      }
+      pager.replaceChildren();
+      let previous = 0;
+      for (const n of pages) {
+        if (n > previous + 1) {
+          const gap = document.createElement('span');
+          gap.textContent = '…';
+          gap.setAttribute('aria-hidden', 'true');
+          pager.append(gap);
+        }
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.textContent = n;
+        button.setAttribute('aria-label', 'News page ' + n);
+        button.setAttribute('aria-controls', news.id);
+        button.value = n;
+        if (n === current) button.setAttribute('aria-current', 'page');
+        pager.append(button);
+        previous = n;
+      }
+    }
+
+    pager.addEventListener('click', event => {
+      const choice = event.target.closest('button');
+      if (!choice || choice.hasAttribute('aria-current')) return;
+      showNewsPage(Number(choice.value));
+      pager.querySelector('[aria-current]').focus({ preventScroll: true });
+    });
+    showNewsPage(1);
+    controls.hidden = entries.length === 0;
+    pager.hidden = pageCount < 2;
+    document.getElementById('all-news').addEventListener('click', () => {
+      if (!archiveList.childElementCount) {
+        archiveList.replaceChildren(...entries.map(entry => entry.cloneNode(true)));
+      }
       newsArchive.showModal();
       archiveList.scrollTop = 0;
     });
@@ -306,7 +351,7 @@
       hoverFrame = 0;
       const { target, clientX, clientY } = pendingHover;
       pendingHover = null;
-      const surface = target.closest('.glass-nav, .theme-toggle, .year-filter, .academic-row');
+      const surface = target.closest('.glass-nav, .theme-toggle, .year-filter, .news-pages, .academic-row');
       if (!surface) return;
       const bounds = surface.getBoundingClientRect();
       surface.style.setProperty('--light', clientX - bounds.left + 'px');

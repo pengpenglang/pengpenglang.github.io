@@ -123,26 +123,36 @@
   margin-inline: auto;
 }
 
-#news {
-  width: fit-content;
-  /* Keep the centered title and the archive button apart even for short updates. */
-  min-width: min(100%, 480px);
-  max-width: 100%;
-  margin-inline: auto;
-}
 #news .academic-list { --row-padding: 6px; }
-.news-heading { position: relative; }
+#news:has(.news-controls:not([hidden])) .academic-list { margin-top: 6px; }
+.news-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  max-width: 100%;
+}
+.news-pages {
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  max-width: 100%;
+  font-variant-numeric: tabular-nums;
+}
+.news-pages button { min-width: 34px; padding-inline: 8px; }
+.news-pages span { color: var(--muted); padding: 0 3px; }
 #all-news {
-  position: absolute;
-  inset: 0 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 10px;
   color: var(--link);
+  border-radius: 20px;
   font-size: 14px;
   font-weight: 500;
-  text-decoration: underline 1px color-mix(in srgb, currentColor 45%, transparent);
-  text-underline-offset: .2em;
 }
-#all-news:is(:hover, :focus-visible) { color: var(--link-hover); text-decoration-color: currentColor; }
-.news-preview > .news-entry:nth-child(n+6) { display: none; }
+#all-news:is(:hover, :focus-visible) { color: var(--link-hover); background: var(--highlight); }
 .news-entry {
   grid-template-columns: 82px minmax(0, 1fr);
   align-items: baseline;
@@ -179,7 +189,7 @@
   box-shadow: 0 24px 80px #0003;
 }
 #news-archive::backdrop { background: #07132a66; backdrop-filter: blur(5px); }
-.archive-panel { display: flex; flex-direction: column; max-height: 80vh; max-height: 80dvh; }
+.archive-panel { display: flex; flex-direction: column; max-height: calc(100vh - 34px); max-height: calc(100dvh - 34px); }
 .archive-panel header {
   display: flex;
   flex: none;

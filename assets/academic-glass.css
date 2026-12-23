@@ -179,7 +179,7 @@ button:disabled { cursor: default; }
   flex: none;
   border-radius: 50%;
 }
-.glass-nav, .theme-toggle, .year-filter {
+.glass-nav, .theme-toggle, :is(.year-filter, .news-pages) {
   border-radius: 40px;
   border: 1px solid var(--line);
   background: var(--glass);
@@ -187,7 +187,7 @@ button:disabled { cursor: default; }
   backdrop-filter: blur(16px) saturate(135%);
   -webkit-backdrop-filter: blur(16px) saturate(135%);
 }
-.glass-nav, .year-filter { position: relative; }
+.glass-nav, :is(.year-filter, .news-pages) { position: relative; }
 .theme-toggle { position: absolute; right: 0; }
 .glass-nav { padding: 4px; }
 #section-links { position: relative; display: flex; }
@@ -332,16 +332,16 @@ button:disabled { cursor: default; }
   .profile-links a { min-height: 28px; }
 }
 
-/* Publication controls and figure viewer. */
-.publications-heading {
+/* Section controls and figure viewer. */
+.publications-heading, .news-heading {
   display: grid;
   justify-items: center;
   gap: 16px;
 }
-.year-filter { display: flex; gap: 2px; padding: 3px; }
-.year-filter button { padding: 6px 12px; font-size: 14px; line-height: 1.45; color: var(--secondary); border-radius: 40px; }
-.year-filter button[aria-pressed="true"] { background: var(--highlight); color: var(--link); font-weight: 550; }
-.year-filter button:hover { color: var(--link-hover); }
+:is(.year-filter, .news-pages) { display: flex; gap: 2px; padding: 3px; }
+:is(.year-filter, .news-pages) button { padding: 6px 12px; font-size: 14px; line-height: 1.45; color: var(--secondary); border-radius: 40px; }
+:is(.year-filter, .news-pages) button:is([aria-pressed="true"], [aria-current="page"]) { background: var(--highlight); color: var(--link); font-weight: 550; }
+:is(.year-filter, .news-pages) button:hover { color: var(--link-hover); }
 html:has(dialog[open]) { overflow: hidden; }
 #figure-view {
   width: fit-content;
@@ -486,7 +486,7 @@ html:has(dialog[open]) { overflow: hidden; }
   }
 }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  :is(.glass-nav, .theme-toggle, .year-filter):hover::after {
+  :is(.glass-nav, .theme-toggle, :is(.year-filter, .news-pages)):hover::after {
     content: "";
     position: absolute;
     inset: -1px;

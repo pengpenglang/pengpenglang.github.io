@@ -4,9 +4,17 @@
       <span class="section-emoji" aria-hidden="true">{{ item.emoji | escape }}</span>
       <span id="-news">News</span>
     </h2>
-    <button type="button" id="all-news" aria-haspopup="dialog" aria-controls="news-archive" hidden>All news</button>
+    <div class="news-controls" hidden>
+      <nav class="news-pages" aria-label="News pages" hidden></nav>
+      <button type="button" id="all-news" aria-haspopup="dialog" aria-controls="news-archive">
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+          <path d="M2 3h.5M2 8h.5M2 13h.5M6 3h8M6 8h8M6 13h8"/>
+        </svg>
+        All News
+      </button>
+    </div>
   </div>
-  <ul class="academic-list">
+  <ul id="news-list" class="academic-list" aria-live="polite" aria-atomic="true">
     {% for item in site.data.news %}
       <li class="academic-row news-entry">
         <time class="academic-date" datetime="{{ item.month }}">{{ item.month | replace: '-', '.' }}</time>
@@ -25,7 +33,7 @@
   <dialog id="news-archive" aria-labelledby="news-archive-title">
     <div class="archive-panel">
       <header>
-        <h3 id="news-archive-title">All news</h3>
+        <h3 id="news-archive-title">All News</h3>
         <form method="dialog">
           <button type="submit" aria-label="Close all news" autofocus>×</button>
         </form>
