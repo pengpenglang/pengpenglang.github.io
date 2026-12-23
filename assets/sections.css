@@ -150,6 +150,10 @@
 
 .news-text { display: flex; align-items: baseline; gap: 7px; }
 .news-text > span { flex: none; }
+#news .news-text a { text-decoration: none; }
+:is(.profile-copy a, #news .news-text a, .paper-title, .award-row a, .service-row a):is(:hover, :focus-visible, :active) {
+  text-decoration: underline 1px;
+}
 .news-venue {
   display: inline-block;
   white-space: nowrap;
@@ -222,7 +226,8 @@
 .service-row svg { flex: none; width: 18px; height: 18px; }
 .service-row dd { margin: 0; }
 .award-row { grid-template-columns: 1fr auto; grid-template-rows: 1fr auto; gap: 4px 12px; }
-.award-row a { grid-column: 1 / -1; align-self: start; font-weight: 450; }
+/* Keep the link inline so wrapped titles only respond over their text. */
+.award-title { grid-column: 1 / -1; align-self: start; font-weight: 450; }
 .award-row > span:not(.academic-date) { font-size: 15px; }
 .award-row .academic-date { text-align: right; }
 
@@ -374,7 +379,7 @@ a.venue-badge:is(:hover, :focus-visible) {
 
 .friends-intro + .academic-list { margin-top: 8px; }
 .friend-row { grid-template-columns: 156px 158px minmax(0, 1fr); }
-.friend-name { font-weight: 450; font-size: 15px; }
+.friend-name { justify-self: start; font-weight: 450; font-size: 15px; }
 
 .friend-name span {
   display: inline-block;

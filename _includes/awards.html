@@ -6,7 +6,9 @@
   <ul class="academic-list award-grid">
     {% for award in site.data.awards %}
       <li class="academic-row award-row">
-        <a href="{{ award.url | escape }}" target="_blank" rel="noopener noreferrer">{{ award.competition | escape }}</a>
+        <div class="award-title">
+          <a href="{{ award.url | escape }}" target="_blank" rel="noopener noreferrer">{{ award.competition | escape }}</a>
+        </div>
         <span>{% if award.emoji %}<span aria-hidden="true">{{ award.emoji | escape }}</span> {% endif %}{{ award.distinction | escape }}</span>
         <span class="academic-date">{{ award.years | escape }}</span>
       </li>
