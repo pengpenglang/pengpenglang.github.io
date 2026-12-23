@@ -12,7 +12,10 @@
   const canvas = document.createElement('canvas');
   canvas.className = 'swimmer';
   water.append(canvas);
-  const pet = { canvas, pen: canvas.getContext('2d'), blinkAt: 2, drag: null, face: '#1a3976', glint: '#fff' };
+  const pet = {
+    canvas, pen: canvas.getContext('2d'), blinkAt: 2, drag: null,
+    face: '#1a3976', glint: '#fff', lean: still.matches ? 1 : 0
+  };
 
   // The shell is made of monospaced glyphs, including a small glint near the top.
   // Cache the lettering at the current display scale. Only the arms and face move.
@@ -93,7 +96,7 @@
     const scale = canvas.width / 240;
     p.setTransform(scale, 0, 0, scale, canvas.width / 2, canvas.height / 2);
     p.translate(0, 4 * Math.sin(beat));
-    p.rotate((.085 + .065 * Math.sin(beat * .5)));
+    p.rotate(pet.lean * (.085 + .065 * Math.sin(beat * .5)));
     p.textAlign = 'center';
     p.textBaseline = 'middle';
     p.fillStyle = pet.ink;
@@ -271,6 +274,8 @@
     pet.right = width - r;
     pet.bottom = height - r;
     place(pet.x ?? Math.max(r + 5, content.getBoundingClientRect().left / 2), pet.y ?? height * .38);
+    pet.lastX = pet.x;
+    pet.lastY = pet.y;
     destination();
     scheduleMeasure();
     draw(pet);
@@ -336,12 +341,24 @@
     if (u === 1) destination();
   }
 
+  // Follow the actual path, including curves and dragging. Ease upright below
+  // 12 px/s to avoid a sudden flip when the octopus turns or comes to rest.
+  function updateLean(dt) {
+    const dx = pet.x - pet.lastX, dy = pet.y - pet.lastY;
+    pet.lastX = pet.x;
+    pet.lastY = pet.y;
+    if (!dt) return;
+    const heading = dx / Math.max(Math.hypot(dx, dy), 12 * dt);
+    pet.lean += (heading - pet.lean) * (1 - Math.exp(-dt / .16));
+  }
+
   function tick(now) {
     frame = requestAnimationFrame(tick);
     const dt = clamp((now - last) / 1000, 0, .08);
     last = now;
     time += dt;
     if (!pet.drag && !pet.hover) swim(dt);
+    updateLean(dt);
     draw(pet);
   }
   function play() {
