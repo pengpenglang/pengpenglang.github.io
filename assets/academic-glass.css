@@ -1,5 +1,11 @@
 /* Adapted from w-r-s.github.io. The same theme tokens drive the page, sections and Guppy. */
 @font-face {
+  font-family: Fredoka;
+  font-weight: 700;
+  font-display: swap;
+  src: url("fonts/fredoka-latin-700-normal.woff2") format("woff2");
+}
+@font-face {
   font-family: Outfit;
   font-weight: 100 900;
   font-display: swap;
@@ -321,8 +327,29 @@ button:disabled { cursor: default; }
 .profile-copy { text-align: center; }
 .profile-copy p { margin: 8px auto 0; color: var(--secondary); font-size: 16px; line-height: 1.5; text-wrap: balance; }
 .profile-copy strong { color: var(--ink); font-weight: 550; }
-.profile-copy p:first-child { font-size: 17px; margin-top: 0; color: var(--ink); }
-.profile-copy p:first-child strong { color: var(--link); font-weight: 500; }
+.profile-copy p:first-child {
+  margin-top: 0;
+  font: 700 17px/1.45 Fredoka, var(--site-font);
+  color: var(--ink);
+}
+@supports (background-clip: text) or (-webkit-background-clip: text) {
+  .intro-greeting {
+    --greeting-colors: #f23f63, #f87237 22%, #da8907 43%, #72a337 60%, #18a59e 77%, #229aeb;
+    background-image: linear-gradient(100deg, var(--greeting-colors));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+    color: transparent;
+  }
+  [data-theme="dark"] .intro-greeting {
+    --greeting-colors: #ff7892, #ffa063 22%, #ffcc55 43%, #a8d96b 60%, #58ddc9 77%, #68bfff;
+  }
+  .intro-greeting::selection { color: var(--ink); }
+}
+@media print, (forced-colors: active) {
+  .intro-greeting { background: none; color: inherit; }
+}
 .profile-copy .contact-link { white-space: nowrap; }
 .contact-link span { display: inline-block; line-height: 1; }
 @media (min-width: 951px) and (max-height: 946px) {

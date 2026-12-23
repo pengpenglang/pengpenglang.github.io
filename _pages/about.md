@@ -8,7 +8,7 @@ redirect_from:
 ---
 
 {% assign study = site.data.education.first %}
-<span aria-hidden="true">👋</span> Hello, here is **{{ site.title }}**, a junior computer vision alchemist!
+<span aria-hidden="true">👋</span> <span class="intro-greeting">Hello, here is {{ site.title | escape }}, a&nbsp;junior computer vision alchemist!</span>
 
 I’m a first-year Ph.D. student in Computer Science and Technology at [{{ study.university }}]({{ study.url }}){:.school-name}.
 

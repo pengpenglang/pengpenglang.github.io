@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     {% assign author = site.author %}
     {% capture summary %}{{ author.name }} · {{ site.description }} at {{ author.bio }}. {{ page.description }}{% endcapture %}
-    <title>{{ author.name | escape }}'s Home</title>
+    <title>Home | {{ author.name | escape }}</title>
     <meta name="author" content="{{ author.name | escape }}">
     <meta name="description" content="{{ summary | escape }}">
     <meta property="og:type" content="profile">
