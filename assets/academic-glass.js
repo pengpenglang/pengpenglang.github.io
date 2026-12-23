@@ -132,21 +132,58 @@
     document.head.append(script);
   });
 
-  // Animate only initially offscreen images. They remain visible without JS.
-  if ('IntersectionObserver' in window && !reduced.matches) {
-    const reveal = new IntersectionObserver(entries => {
-      for (const entry of entries) {
-        if (!entry.isIntersecting) continue;
-        reveal.unobserve(entry.target);
-        if (!reduced.matches) entry.target.animate(
-          [{ opacity: .55, transform: 'translateY(5px)' }, { opacity: 1, transform: 'none' }],
-          { duration: 230, easing: 'ease-out' }
-        );
+  // Content stays readable without JS. Only animate its first entrance from below.
+  function floatIn(el, index) {
+    if (reduced.matches) return;
+    el.animate([
+      { opacity: 0, transform: 'translateY(16px)' },
+      { opacity: 1, transform: 'none' }
+    ], {
+      duration: 520, delay: Math.min(index, 3) * 45,
+      easing: 'cubic-bezier(.2,.72,.24,1)', fill: 'backwards'
+    });
+  }
+
+  const reveal = 'IntersectionObserver' in window && !reduced.matches
+    ? new IntersectionObserver(entries => {
+        let index = 0;
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          reveal.unobserve(entry.target);
+          floatIn(entry.target, index++);
+        }
+      })
+    : null;
+
+  // Start even a rapid second change at the current on-screen height. Returning
+  // to auto size after the animation keeps wrapping and future image loads fluid.
+  function changeList(list, render) {
+    if (reduced.matches) {
+      render();
+      return;
+    }
+    const visibleRows = () => [...list.children].filter(row => !row.hidden);
+    const before = list.getBoundingClientRect().height;
+    const previous = visibleRows();
+    list.getAnimations().find(animation => animation.id === 'list-height')?.cancel();
+    render();
+    const after = list.getBoundingClientRect().height;
+    if (Math.abs(after - before) > 1) {
+      list.animate([
+        { height: before + 'px', overflowY: 'clip' },
+        { height: after + 'px', overflowY: 'clip' }
+      ], { id: 'list-height', duration: 440, easing: 'cubic-bezier(.28,.06,.2,1)' });
+    }
+
+    visibleRows().forEach((row, i) => {
+      if (row === previous[i]) return;
+      if (row.getBoundingClientRect().top >= innerHeight) {
+        reveal?.observe(row);
+      } else {
+        reveal?.unobserve(row);
+        floatIn(row, i);
       }
     });
-    for (const art of document.querySelectorAll('.paper-art, .institution-logo')) {
-      if (art.getBoundingClientRect().top >= innerHeight) reveal.observe(art);
-    }
   }
 
   // Keep the full list accessible when JavaScript or native dialogs are unavailable.
@@ -197,7 +234,7 @@
     pager.addEventListener('click', event => {
       const choice = event.target.closest('button');
       if (!choice || choice.hasAttribute('aria-current')) return;
-      showNewsPage(Number(choice.value));
+      changeList(news, () => showNewsPage(Number(choice.value)));
       pager.querySelector('[aria-current]').focus({ preventScroll: true });
     });
     showNewsPage(1);
@@ -218,20 +255,29 @@
   const filter = document.querySelector('.year-filter');
   if (filter) {
     const buttons = filter.querySelectorAll('button');
-    const papers = document.querySelectorAll('.paper-row');
+    const list = document.querySelector('#publications .academic-list');
+    const papers = list.querySelectorAll('.paper-row');
     filter.hidden = false;
     filter.addEventListener('click', event => {
       const choice = event.target.closest('button');
-      if (!choice) return;
+      if (!choice || choice.getAttribute('aria-pressed') === 'true') return;
       const year = choice.dataset.year;
       buttons.forEach(button => button.setAttribute('aria-pressed', String(button === choice)));
-      for (const paper of papers) {
-        paper.hidden = Boolean(year && paper.dataset.year !== year);
-        if (!paper.hidden && !reduced.matches) {
-          paper.animate([{ opacity: .35, transform: 'translateY(5px)' }, { opacity: 1, transform: 'none' }], { duration: 210 });
-        }
-      }
+      changeList(list, () => {
+        for (const paper of papers) paper.hidden = Boolean(year && paper.dataset.year !== year);
+      });
     });
+  }
+
+  // Measure after pagination so collapsing the initial archive never hides the first screen.
+  if (reveal) {
+    const blocks = document.querySelectorAll(
+      '.page-section > h2, .news-heading, .publications-heading, .academic-list > .academic-row, ' +
+      '.friends-intro, .misc-columns, #visitors, .end-links'
+    );
+    for (const block of blocks) {
+      if (block.getBoundingClientRect().top >= innerHeight) reveal.observe(block);
+    }
   }
 
   // Figures, comics and videos share one keyboard-accessible viewer.
