@@ -285,8 +285,14 @@ button:disabled { cursor: default; }
   font-size: 17px;
   line-height: 1;
 }
-.profile-links a > :first-child { color: var(--link); }
-.profile-links a .ai-orcid:first-child { color: #86ae20; }
+.icon-email { color: #858d96; }
+.profile-links .ai-orcid { color: #a6ce39; }
+.profile-links .icon-github { color: #000; }
+.profile-links .icon-linkedin { color: #0077b5; }
+.profile-links .icon-scholar { color: #4285f4; }
+[data-theme="dark"] .icon-email { color: #d1d5db; }
+[data-theme="dark"] .profile-links .icon-github { color: #fff; }
+[data-theme="dark"] .profile-links .icon-linkedin { color: #70b5f9; }
 .solid-icon { font-family: "Social icons"; }
 .brand-icon { font-family: "Social brands"; }
 .profile-metrics {
@@ -351,7 +357,7 @@ button:disabled { cursor: default; }
   .intro-greeting { background: none; color: inherit; }
 }
 .profile-copy .contact-link { white-space: nowrap; }
-.contact-link span { display: inline-block; line-height: 1; }
+.contact-link .icon-email { display: inline-block; line-height: 1; vertical-align: -.06em; }
 @media (min-width: 951px) and (max-height: 946px) {
   .author-sidebar { font-size: 15px; line-height: 1.4; }
   .signature { width: 84px; margin-bottom: 5px; }

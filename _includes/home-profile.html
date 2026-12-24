@@ -10,12 +10,12 @@
       <div class="profile-location"><span aria-hidden="true">📍</span><span>{{ author.location | escape }}</span></div>
     </div>
     <nav class="profile-links" aria-label="Contact and profiles">
-      <a href="mailto:{{ author.email | escape }}" aria-label="Email" title="{{ author.email | escape }}"><span class="solid-icon" aria-hidden="true">&#xf0e0;</span><span>Email</span></a>
+      <a href="mailto:{{ author.email | escape }}" aria-label="Email" title="{{ author.email | escape }}"><span class="solid-icon icon-email" aria-hidden="true">&#xf0e0;</span><span>Email</span></a>
       <a href="{{ author.orcid | escape }}" target="_blank" rel="noopener noreferrer" aria-label="ORCID"><span aria-hidden="true" class="ai ai-orcid"></span><span>ORCID</span></a>
-      <a href="https://github.com/{{ author.github | escape }}" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><span class="brand-icon" aria-hidden="true">&#xf09b;</span><span>GitHub</span></a>
-      <a href="https://www.linkedin.com/in/{{ author.linkedin | escape }}" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><span class="brand-icon" aria-hidden="true">&#xf08c;</span><span>LinkedIn</span></a>
+      <a href="https://github.com/{{ author.github | escape }}" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><span class="brand-icon icon-github" aria-hidden="true">&#xf09b;</span><span>GitHub</span></a>
+      <a href="https://www.linkedin.com/in/{{ author.linkedin | escape }}" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><span class="brand-icon icon-linkedin" aria-hidden="true">&#xf08c;</span><span>LinkedIn</span></a>
       <a href="{{ author.huggingface | escape }}" target="_blank" rel="noopener noreferrer" aria-label="Hugging Face"><span aria-hidden="true">🤗</span><span>Hugging Face</span></a>
-      <a href="{{ author.googlescholar | escape }}" target="_blank" rel="noopener noreferrer" aria-label="Google Scholar"><span class="solid-icon" aria-hidden="true">&#xf19d;</span><span>Google Scholar</span></a>
+      <a href="{{ author.googlescholar | escape }}" target="_blank" rel="noopener noreferrer" aria-label="Google Scholar"><span class="solid-icon icon-scholar" aria-hidden="true">&#xf19d;</span><span>Google Scholar</span></a>
     </nav>
     {% include profile-metrics.html %}
   </div>

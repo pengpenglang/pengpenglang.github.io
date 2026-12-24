@@ -14,4 +14,4 @@ I’m a first-year Ph.D. student in Computer Science and Technology at [{{ study
 
 My research focuses on *Human Understanding*. I’m also interested in *MLLM* and *3D Vision*.
 
-Feel free to [<span aria-hidden="true">✉️</span> reach out](mailto:{{ site.author.email }}){:.contact-link} if you share similar interests — let’s learn and grow together!
+Feel free to [<span class="solid-icon icon-email" aria-hidden="true">&#xf0e0;</span> reach out](mailto:{{ site.author.email }}){:.contact-link} if you share similar interests — let’s learn and grow together!
