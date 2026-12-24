@@ -1,5 +1,5 @@
 - university: Zhejiang University
-  url: https://www.zju.edu.cn/
+  url: https://www.zju.edu.cn/english/
   id: zju
   logo: zju.svg
   degree: Ph.D. in Computer Science and Technology
@@ -10,7 +10,7 @@
   supervisor_url: https://person.zju.edu.cn/0003172
 
 - university: Beijing Normal University
-  url: https://www.bnu.edu.cn/
+  url: https://english.bnu.edu.cn/
   id: bnu
   logo: bnu.svg
   degree: M.Eng. in Computer Science and Technology
@@ -25,7 +25,7 @@
   co_advisor_url: https://ai.bnu.edu.cn/xygk/szdw/fgj/170e0faaf01d4a0e8c50a6c889c786c3.htm
 
 - university: China University of Geosciences (Beijing)
-  url: https://www.cugb.edu.cn/
+  url: https://en.cugb.edu.cn/
   id: cugb
   logo: cugb.svg
   degree: B.Eng. in Computer Science and Technology

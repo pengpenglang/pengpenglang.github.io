@@ -5,7 +5,7 @@ people:
     url: https://attractor.do/
     role: Ph.D.
     affiliation: ZJU
-    university_url: https://www.zju.edu.cn/
+    university_url: https://www.zju.edu.cn/english/
     logo: zju.svg
     interests: Intelligent CAD, Geometric Modeling and Physical Intelligence
   - name: Qingyuan Cai
@@ -13,7 +13,7 @@ people:
     url: https://andyen512.github.io/
     role: Ph.D.
     affiliation: BNU
-    university_url: https://www.bnu.edu.cn/
+    university_url: https://english.bnu.edu.cn/
     logo: bnu.svg
     interests: 3D Human Pose Estimation, Biometrics, Diffusion Models and Embodied AI
   - name: Qiannan Guo
@@ -21,7 +21,7 @@ people:
     url: https://luckyg-1203.github.io/
     role: Ph.D.
     affiliation: BNU
-    university_url: https://www.bnu.edu.cn/
+    university_url: https://english.bnu.edu.cn/
     logo: bnu.svg
     interests: Human-Centered Computer Vision, Autonomous Driving
   - name: Yang Fu
@@ -29,7 +29,7 @@ people:
     url: https://www.yangfu.site/
     role: Ph.D.
     affiliation: FDU
-    university_url: https://www.fudan.edu.cn/
+    university_url: https://www.fudan.edu.cn/en/
     logo: fdu.svg
     interests: Generative Models, Reinforcement Learning and Human Motion Analysis
   - name: Chenye Wang
