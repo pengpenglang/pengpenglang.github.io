@@ -8,17 +8,23 @@
   emoji: "🥳"
   flag: "🇲🇦"
   venue: "FG 2027"
-  text: Our work has been accepted by @venue@ (CCF-C, Co-Author).
+  study_count: One
+  role: Co-Author
+  details: CCF-C
 - month: "2026-11"
   emoji: "🥳"
   flag: "🇨🇦"
   venue: "AAAI 2027"
-  text: Our work has been accepted by @venue@ (CCF-A, Co-Author).
+  study_count: One
+  role: Co-Author
+  details: CCF-A
 - month: "2026-01"
   emoji: "🥳"
   flag: "🇧🇷"
   venue: "ICLR 2026"
-  text: Our work has been accepted by @venue@ (CCF-A, Co-Author).
+  study_count: One
+  role: Co-Author
+  details: CCF-A
 - month: "2025-12"
   emoji: "🤓"
   flag: "🇨🇳"
@@ -28,9 +34,13 @@
   emoji: "😊"
   flag: "🇸🇬"
   venue: "AAAI 2026"
-  text: Our work has been accepted by @venue@ (CCF-A, 1st Student Author).
+  study_count: One
+  role: 1st Student Author
+  details: CCF-A
 - month: "2025-07"
   emoji: "😊"
   flag: "🇮🇪"
   venue: "ACM MM 2025"
-  text: Our work has been accepted by @venue@ (CCF-A, Oral, 1st Author).
+  study_count: One
+  role: 1st Author
+  details: CCF-A, Oral

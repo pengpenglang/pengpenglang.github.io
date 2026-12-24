@@ -160,6 +160,8 @@
 
 .news-text { display: flex; align-items: baseline; gap: 7px; }
 .news-text > span { flex: none; }
+.news-count { color: #c72b3c; }
+[data-theme="dark"] .news-count { color: #ff808a; }
 #news .news-text a { text-decoration: none; }
 :is(.profile-copy a, #news .news-text a, .paper-title, .award-row a, .service-row a):is(:hover, :focus-visible, :active) {
   text-decoration: underline 1px;

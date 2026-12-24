@@ -25,7 +25,19 @@
               <span class="news-venue">{% if item.flag %}<span class="news-flag">{{ item.flag | escape }}</span> {% endif %}<em>{% include venue.html name=item.venue %}</em></span>
             {%- endif -%}
           {%- endcapture -%}
-          {{ item.text | markdownify | replace: '@venue@', venue }}
+          {% if item.study_count %}
+            {% assign quantity = item.study_count | capitalize %}
+            {% assign contribution = 'contributed to' %}
+            {% if item.role == '1st Author' or item.role == '1st Student Author' %}
+              {% assign contribution = 'led' %}
+            {% endif %}
+            <p><span class="news-count">{{ quantity | escape }}</span>
+              {% if quantity == 'One' %}study{% else %}studies{% endif %} I {{ contribution }}
+              {% if quantity == 'One' %}has{% else %}have{% endif %} been accepted by {{ venue }}
+              ({{ item.details | escape }}, {{ item.role | escape }}).</p>
+          {% else %}
+            {{ item.text | markdownify | replace: '@venue@', venue }}
+          {% endif %}
         </div>
       </li>
     {% endfor %}
