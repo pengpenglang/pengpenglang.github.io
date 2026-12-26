@@ -275,7 +275,9 @@ button:disabled { cursor: default; }
 .profile-links { display: grid; justify-items: start; margin-top: 10px; gap: 1px; }
 .profile-location, .profile-links a { display: flex; align-items: center; gap: 10px; text-align: left; }
 .profile-links a { min-height: 32px; color: var(--secondary); text-decoration: none; }
-.profile-links a:hover { color: var(--link); text-decoration: underline; }
+.profile-links a:hover { color: var(--link); }
+.profile-links a > span:last-child:hover,
+.profile-links a:focus-visible > span:last-child { text-decoration: underline 1px; }
 .profile-location > :first-child, .profile-links a > :first-child {
   flex: 0 0 22px;
   min-width: 0;
