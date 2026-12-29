@@ -9,8 +9,7 @@ on:
       - google_scholar_crawler/update-metrics.ps1
       - _config.yml
   schedule:
-    - cron: '17 6 * * 0,2-6'
-    - cron: '43 6 * * 1'
+    - cron: '43 6 * * *'
 
 permissions:
   contents: write
@@ -30,23 +29,33 @@ jobs:
             _data
             google_scholar_crawler
       - name: Start from the latest published counts
+        id: baseline
         run: |
           cp _data/profile_metrics.json "$RUNNER_TEMP/profile_metrics.json"
-          if git ls-remote --exit-code --heads origin google-scholar-stats; then
+          stats_ref=$(git ls-remote --heads origin refs/heads/google-scholar-stats)
+          if [[ -n "$stats_ref" ]]; then
             git fetch --depth=1 origin refs/heads/google-scholar-stats
             if git cat-file -e FETCH_HEAD:profile_metrics.json 2>/dev/null; then
               git show FETCH_HEAD:profile_metrics.json > "$RUNNER_TEMP/profile_metrics.json"
             fi
             echo 'HAS_STATS_BRANCH=true' >> "$GITHUB_ENV"
           fi
-      - name: Refresh public repository stars daily and citations on Mondays
+      - name: Refresh Google Scholar citations
+        id: citations
+        shell: pwsh
+        run: ./google_scholar_crawler/update-metrics.ps1 -OutputFile "$env:RUNNER_TEMP/profile_metrics.json" -CitationsOnly
+
+      - name: Refresh GitHub stars
+        id: stars
+        if: ${{ !cancelled() && steps.baseline.outcome == 'success' }}
         shell: pwsh
         env:
           GITHUB_TOKEN: ${{ github.token }}
-          STARS_ONLY: ${{ github.event.schedule == '17 6 * * 0,2-6' }}
-        run: |
-          ./google_scholar_crawler/update-metrics.ps1 -OutputFile "$env:RUNNER_TEMP/profile_metrics.json" -StarsOnly:($env:STARS_ONLY -eq 'true')
+        run: ./google_scholar_crawler/update-metrics.ps1 -OutputFile "$env:RUNNER_TEMP/profile_metrics.json" -StarsOnly
+
+      # Publish a successful refresh even when the other step failed. Keep the failure visible.
       - name: Publish only the metrics on the data branch
+        if: ${{ !cancelled() && (steps.citations.outcome == 'success' || steps.stars.outcome == 'success') }}
         run: |
           if [[ "$HAS_STATS_BRANCH" == true ]]; then
             git switch -c google-scholar-stats FETCH_HEAD

@@ -1,17 +1,19 @@
 #requires -Version 7.0
 param(
     [string]$OutputFile = (Join-Path $PSScriptRoot '../_data/profile_metrics.json'),
-    [switch]$StarsOnly
+    [switch]$StarsOnly,
+    [switch]$CitationsOnly
 )
 
 $ErrorActionPreference = 'Stop'
+if ($StarsOnly -and $CitationsOnly) { throw 'Choose at most one of -StarsOnly and -CitationsOnly.' }
 $OutputFile = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($OutputFile)
 $config = Get-Content -LiteralPath (Join-Path $PSScriptRoot '../_config.yml') -Raw -Encoding utf8
 $scholar = [regex]::Match($config, '(?m)^  googlescholar:.*[?&]user=([\w-]+)').Groups[1].Value
 $github = [regex]::Match($config, '(?m)^  github:\s*"?([a-zA-Z0-9-]+)').Groups[1].Value
-if (!$scholar -or !$github) { throw 'Missing author.googlescholar or author.github in _config.yml' }
 
 function Get-ScholarCitations {
+    if (!$scholar) { throw 'Missing author.googlescholar in _config.yml' }
     $url = "https://scholar.google.com/citations?user=$scholar&hl=zh-CN"
     $html = (Invoke-WebRequest -Uri $url -TimeoutSec 25 -UserAgent 'HomepageProfileMetrics/1.0').Content
     # The first cell in Scholar's statistics table is the all-time total.
@@ -38,6 +40,7 @@ function Get-GitHubList([string]$Endpoint) {
 }
 
 function Get-RepositoryStars {
+    if (!$github) { throw 'Missing author.github in _config.yml' }
     $organizations = @(Get-GitHubList "users/$github/orgs" | ForEach-Object { $_.login } | Sort-Object -Unique)
     $seen = @{}
     $totals = [ordered]@{}
@@ -64,21 +67,26 @@ $metrics = @{}
 if (Test-Path -LiteralPath $OutputFile) {
     $metrics = Get-Content -LiteralPath $OutputFile -Raw -Encoding utf8 | ConvertFrom-Json -AsHashtable
 }
-$sources = [ordered]@{ stars = $github }
+$sources = [ordered]@{}
+if (!$CitationsOnly) { $sources.stars = $github }
 if (!$StarsOnly) { $sources.citations = $scholar }
-$successes = 0
+$failures = @()
 foreach ($key in $sources.Keys) {
     try {
         $record = if ($key -eq 'stars') { Get-RepositoryStars } else { [ordered]@{ value = Get-ScholarCitations } }
         $record.account = $sources[$key]
         $record.checked = [DateTime]::UtcNow.AddHours(8).ToString('yyyy-MM-dd')
         $metrics[$key] = $record
-        $successes++
         Write-Output "$key ($($sources[$key])) = $($record.value)"
     } catch {
-        Write-Warning "Keeping the previous $key count. $($_.Exception.Message)"
+        $failures += "Could not refresh $key. $($_.Exception.Message)"
     }
 }
-if (!$successes) { throw 'No metrics could be refreshed.' }
-$metrics | ConvertTo-Json -Depth 4 | Set-Content -LiteralPath "$OutputFile.tmp" -Encoding utf8NoBOM
-[IO.File]::Move("$OutputFile.tmp", $OutputFile, $true)
+
+# Preserve each failed source's last successful count and date.
+if ($failures.Count -lt $sources.Count) {
+    $json = ($metrics | ConvertTo-Json -Depth 4) -replace "\r\n", "`n"
+    [IO.File]::WriteAllText("$OutputFile.tmp", "$json`n")
+    [IO.File]::Move("$OutputFile.tmp", $OutputFile, $true)
+}
+if ($failures.Count) { throw ($failures -join [Environment]::NewLine) }

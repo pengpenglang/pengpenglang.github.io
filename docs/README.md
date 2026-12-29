@@ -33,9 +33,11 @@ The [octopus chat panel](../assets/js/guppy-chat.js) starts its [worker](../asse
 
 ## Refresh profile metrics
 
-The [scheduled workflow](../.github/workflows/google_scholar_crawler.yaml) refreshes GitHub stars daily and Google Scholar citations on Mondays. It publishes the counts to the `google-scholar-stats` branch. Local previews use the [checked-in snapshot](../_data/profile_metrics.json).
+The [workflow](../.github/workflows/google_scholar_crawler.yaml) schedules both metrics daily at 06:43 UTC (14:43 in Beijing). To refresh them manually, open **Actions → Update profile metrics → Run workflow**. Each source has its own step. A failed step marks the run as failed and keeps that source’s previous count and check date. The other step can still publish its result to `google-scholar-stats`.
 
-To update the snapshot locally, run `pwsh -File ./google_scholar_crawler/update-metrics.ps1` with PowerShell 7. Add `-StarsOnly` to skip Scholar. The script reads the GitHub and Scholar accounts from `_config.yml`. It counts each public, non-fork repository once across the personal account and publicly listed organizations. Organization totals include other contributors’ work.
+Local previews use the [checked-in snapshot](../_data/profile_metrics.json). The live site starts with this snapshot and checks the data branch in the background. The browser revalidates the counts on each visit and checks GitHub directly if the CDN returns incomplete data or either check date is behind today in Beijing. Hover over a badge to see its last successful check date.
+
+To update the snapshot locally, run `pwsh -File ./google_scholar_crawler/update-metrics.ps1` with PowerShell 7. Use `-StarsOnly` or `-CitationsOnly` to refresh just one source. The script reads the GitHub and Scholar accounts from `_config.yml`. It counts each public, non-fork repository once across the personal account and publicly listed organizations. Organization totals include other contributors’ work.
 
 ## Rebuild responsive images
 

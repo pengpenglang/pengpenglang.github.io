@@ -122,32 +122,37 @@
   const metrics = document.querySelector('.profile-metrics');
   function showMetric(badge, record) {
     const count = badge.querySelector('.metric-count');
-    if (record && record.account === badge.dataset.account &&
-        Number.isSafeInteger(record.value) && record.value >= 0 &&
-        /^\d{4}-\d{2}-\d{2}$/.test(record.checked) && record.checked >= count.dataset.checked) {
+    const valid = record && record.account === badge.dataset.account &&
+      Number.isSafeInteger(record.value) && record.value >= 0 &&
+      /^\d{4}-\d{2}-\d{2}$/.test(record.checked) && record.checked >= count.dataset.checked;
+    if (valid) {
       count.textContent = record.value;
       count.dataset.checked = record.checked;
     }
     const description = badge.title.split(' · Checked ')[0];
     badge.title = count.dataset.checked ? description + ' · Checked ' + count.dataset.checked : description;
     badge.setAttribute('aria-label', description + ' — ' + count.textContent);
+    return valid ? record.checked : '';
   }
   async function refreshMetrics() {
     if (!metrics) return;
-    const badges = metrics.querySelectorAll('[data-metric]');
+    const badges = [...metrics.querySelectorAll('[data-metric]')];
     badges.forEach(badge => showMetric(badge));
     const repo = metrics.dataset.repository;
     if (!repo) return;
     const path = 'google-scholar-stats/profile_metrics.json';
     const urls = ['https://raw.githubusercontent.com/' + repo + '/' + path];
     if (metrics.dataset.cdn === 'true') urls.unshift('https://cdn.jsdelivr.net/gh/' + repo + '@' + path);
+    // Use the same UTC+8 calendar day as the workflow.
+    const today = new Date(Date.now() + 8 * 3600000).toISOString().slice(0, 10);
     for (const url of urls) {
       try {
-        const response = await fetch(url, { signal: AbortSignal.timeout(5000), credentials: 'omit' });
+        const response = await fetch(url, { signal: AbortSignal.timeout(5000), credentials: 'omit', cache: 'no-cache' });
         if (!response.ok) continue;
         const data = await response.json();
-        badges.forEach(badge => showMetric(badge, data[badge.dataset.metric]));
-        return;
+        const dates = badges.map(badge => showMetric(badge, data[badge.dataset.metric]));
+        // A successful CDN request can still return stale or incomplete counts.
+        if (dates.every(date => date === today)) return;
       } catch { /* Try the next source, then retain the bundled counts. */ }
     }
   }
